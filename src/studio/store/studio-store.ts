@@ -8,9 +8,14 @@ import { persistentStorage } from '@/store/storage'
 import { AccessError, can, studioRoleOf, type Capability } from '../access'
 import { commercialIndex, releaseGate, revisionLabel } from '../commerce'
 import type { ActivityKind, ComponentPreset, Deliverable, DrawingOrder, DrawingPackage, DrawingProject, DrawingTemplate, ModelVersion, ProjectSummary, Review, Revision, StudioActivity, StudioMaterial, StudioRole, StudioSettings, TemplateCategory, WorkflowStatus } from '../types'
-import { seedComponents, seedMaterials, seedPackages, seedProjects, seedSettings, seedTemplates } from './seed'
+import { isSystemTemplateId, LEGACY_SEED_TIME, legacySeedTemplates } from '../catalogue/legacy-seeds'
+import { stableStringify } from '../model/stable'
+import { toCategory } from '../types'
+import { fileDb } from './model-db'
+import { seedComponents, seedMaterials, seedPackages, seedProjects, seedSettings } from './seed'
 
 export const STUDIO_STORE_KEY = 'qf-studio'
+export const templateVersionKey = (id: string, version: number) => `tpl:${id}@v${version}`
 
 export interface NewProjectInput {
   title: string
@@ -38,6 +43,8 @@ interface StudioData {
   revisions: Revision[]
   reviews: Review[]
   versions: ModelVersion[]
+  /** Per member: favourite templates. */
+  prefs: Record<string, { favourites: string[] }>
   activity: StudioActivity[]
   settings: StudioSettings
 }
@@ -60,8 +67,11 @@ export interface StudioState extends StudioData {
   decideRevision: (revisionId: string, decision: 'approved' | 'changes_requested', comment: string, actorId: string, validation: { errors: number; warnings: number }) => void
   reopenProject: (projectId: string, actorId: string) => void
   saveTemplate: (t: DrawingTemplate, actorId: string) => void
-  duplicateTemplate: (id: string, actorId: string) => string
-  setTemplateStatus: (id: string, status: DrawingTemplate['status'], actorId: string) => void
+  /** Copies a built-in or company template into a new company draft. */
+  duplicateTemplate: (source: DrawingTemplate, actorId: string) => string
+  setTemplateStatus: (id: string, status: DrawingTemplate['status'], actorId: string, notes?: string) => void
+  toggleFavourite: (templateId: string, userId: string) => void
+  setFeatured: (templateId: string, featured: boolean, actorId: string) => void
   savePreset: (p: ComponentPreset, actorId: string) => void
   duplicatePreset: (id: string, actorId: string) => string
   setPresetStatus: (id: string, status: ComponentPreset['status'], actorId: string) => void
@@ -88,10 +98,9 @@ export interface StudioState extends StudioData {
 export function createStudioSeed(): StudioData {
   const company = useContent.getState().company
   const settings = seedSettings(company)
-  const templates = seedTemplates()
   return {
-    projects: seedProjects(templates, settings.numberPrefix),
-    templates,
+    projects: seedProjects(settings.numberPrefix),
+    templates: [],
     components: seedComponents(),
     materials: seedMaterials(),
     packages: seedPackages(),
@@ -101,12 +110,37 @@ export function createStudioSeed(): StudioData {
     reviews: [],
     versions: [],
     activity: [],
+    prefs: {},
     settings,
   }
 }
 
 const now = () => new Date().toISOString()
-const DATA_KEYS: (keyof StudioData)[] = ['projects', 'templates', 'components', 'materials', 'packages', 'orders', 'deliverables', 'revisions', 'reviews', 'versions', 'activity', 'settings']
+const DATA_KEYS: (keyof StudioData)[] = ['projects', 'templates', 'components', 'materials', 'packages', 'orders', 'deliverables', 'revisions', 'reviews', 'versions', 'activity', 'prefs', 'settings']
+
+/**
+ * Store version 1 → 2 (template library). Categories on templates and projects move to the new
+ * ten categories. Seeded templates that are byte-identical to the original seeds are removed:
+ * the built-in catalogue now provides them under the same ids. Edited copies are kept and take
+ * precedence. New seed materials and presets are added when missing; nothing is deleted.
+ */
+export function migrateStudio(persisted: unknown, version: number): Partial<StudioData> {
+  const p = { ...((persisted ?? {}) as Partial<StudioData> & Record<string, unknown>) }
+  if (version < 2) {
+    const seeds = new Map(legacySeedTemplates().map((t) => [t.id, stableStringify(t)]))
+    p.templates = ((p.templates ?? []) as unknown as Record<string, unknown>[])
+      .filter((t) => !(seeds.has(t.id as string) && seeds.get(t.id as string) === stableStringify(t)))
+      .map((t) => ({ ...t, category: toCategory(t.category as string), origin: 'company' })) as unknown as DrawingTemplate[]
+    p.projects = (p.projects ?? []).map((x) => ({ ...x, category: toCategory(x.category as string) }))
+    p.prefs = p.prefs ?? {}
+    const mats = seedMaterials()
+    p.materials = [...(p.materials ?? []), ...mats.filter((m) => !(p.materials ?? []).some((x) => x.id === m.id))]
+    const comps = seedComponents()
+    p.components = [...(p.components ?? []), ...comps.filter((c) => !(p.components ?? []).some((x) => x.id === c.id))]
+  }
+  return p
+}
+export { LEGACY_SEED_TIME }
 
 export const useStudio = create<StudioState>()(
   persist(
@@ -267,26 +301,42 @@ export const useStudio = create<StudioState>()(
         saveTemplate: (t, actorId) => {
           guard(actorId, 'template.edit')
           const exists = get().templates.find((x) => x.id === t.id)
+          if (!exists && isSystemTemplateId(t.id)) throw new Error('Built-in templates are read-only. Duplicate the template to change it.')
+          if (!t.name.trim()) throw new Error('Enter a template name')
           const next: DrawingTemplate = { ...t, updatedAt: now(), status: exists?.status === 'published' && t.status === 'published' ? 'draft' : t.status }
           set((s) => ({ templates: upsert(s.templates, next) }))
           log('template', exists ? `Template "${t.name}" updated` : `Template "${t.name}" created`, actorId, undefined, `/admin/studio/templates/${t.id}`)
         },
-        duplicateTemplate: (id, actorId) => {
+        duplicateTemplate: (t, actorId) => {
           guard(actorId, 'template.edit')
-          const t = get().templates.find((x) => x.id === id)
-          if (!t) throw new Error('Template not found')
-          const copy: DrawingTemplate = { ...structuredClone(t), id: uid('tpl'), name: `${t.name} (copy)`, status: 'draft', version: 1, publishedAt: undefined, authorId: actorId, createdAt: now(), updatedAt: now() }
+          if (t.support === 'catalogue') throw new Error('Catalogue-only templates have no design to copy yet')
+          const copy: DrawingTemplate = { ...structuredClone(t), id: uid('tpl'), name: `${t.name} (copy)`, status: 'draft', version: 1, publishedAt: undefined, authorId: actorId, createdAt: now(), updatedAt: now(), origin: 'company', basedOn: { id: t.id, version: t.version }, featured: undefined, changelog: [{ version: 1, date: now(), notes: `Copied from ${t.name} v${t.version}.` }] }
           set((s) => ({ templates: [...s.templates, copy] }))
           log('template', `Template "${t.name}" duplicated`, actorId, undefined, `/admin/studio/templates/${copy.id}`)
           return copy.id
         },
-        setTemplateStatus: (id, status, actorId) => {
+        setTemplateStatus: (id, status, actorId, notes) => {
           guard(actorId, status === 'draft' ? 'template.edit' : 'template.publish')
           const t = get().templates.find((x) => x.id === id)
-          if (!t) throw new Error('Template not found')
+          if (!t) throw new Error(isSystemTemplateId(id) ? 'Built-in templates cannot be published, archived or unpublished' : 'Template not found')
           const version = status === 'published' && t.publishedAt ? t.version + 1 : t.version
-          set((s) => ({ templates: s.templates.map((x) => (x.id === id ? { ...x, status, version, publishedAt: status === 'published' ? now() : x.publishedAt, updatedAt: now() } : x)) }))
+          const changelog = status === 'published' ? [...(t.changelog ?? []), { version, date: now(), notes: notes?.trim() || 'Published.' }] : t.changelog
+          const next = { ...t, status, version, changelog, publishedAt: status === 'published' ? now() : t.publishedAt, updatedAt: now() }
+          set((s) => ({ templates: s.templates.map((x) => (x.id === id ? next : x)) }))
+          // Each published version is kept, so it can be compared or restored later.
+          if (status === 'published') void fileDb.put(templateVersionKey(id, version), { blob: new Blob([JSON.stringify(next)], { type: 'application/json' }), name: `${next.name} v${version}.json`, mime: 'application/json', size: 0, createdAt: now() }).catch(() => undefined)
           log('template', `Template "${t.name}" ${status === 'published' ? `published (v${version})` : status === 'archived' ? 'archived' : 'moved to draft'}`, actorId, undefined, `/admin/studio/templates/${id}`)
+        },
+
+        toggleFavourite: (templateId, userId) => {
+          const cur = get().prefs[userId]?.favourites ?? []
+          const favourites = cur.includes(templateId) ? cur.filter((x) => x !== templateId) : [...cur, templateId]
+          set((s) => ({ prefs: { ...s.prefs, [userId]: { ...s.prefs[userId], favourites } } }))
+        },
+        setFeatured: (templateId, featured, actorId) => {
+          guard(actorId, 'template.publish')
+          set((s) => ({ settings: { ...s.settings, library: { ...s.settings.library, featured: { ...(s.settings.library?.featured ?? {}), [templateId]: featured } } } }))
+          log('template', `Template ${featured ? 'featured' : 'no longer featured'}`, actorId, undefined, `/admin/studio/templates/${templateId}`)
         },
 
         savePreset: (p, actorId) => {
@@ -391,12 +441,13 @@ export const useStudio = create<StudioState>()(
             const s = get()
             const cs = commercialIndex(s.orders, useBusiness.getState())(d.projectId)
             const gate = releaseGate(s.revisions.filter((r) => r.projectId === d.projectId), cs, s.settings.delivery)
-            if (!gate.ok) {
-              if (!override) throw new Error(`Unwatermarked files need an approved revision and a paid invoice. ${gate.reasons.join(' ')}`)
+            const drift = d.geometry === 'changed'
+            if (!gate.ok || drift) {
+              if (!override) throw new Error(drift ? 'The regenerated geometry differs from the reviewed revision. Submit a new revision for review, or override with a reason.' : `Unwatermarked files need an approved revision and a paid invoice. ${gate.reasons.join(' ')}`)
               guard(actorId, 'deliverable.override')
               if (override.trim().length < 10) throw new Error('Give a reason of at least 10 characters for the override')
               d = { ...d, override: { by: actorId, reason: override.trim(), at: now() } }
-              log('deliverable', `Release gate overridden for ${project(d.projectId).number}: ${override.trim()}`, actorId, d.projectId, '/admin/studio/deliverables')
+              log('deliverable', `${drift ? 'Changed geometry accepted without re-review' : 'Release gate overridden'} for ${project(d.projectId).number}: ${override.trim()}`, actorId, d.projectId, '/admin/studio/deliverables')
             }
           }
           set((s) => ({ deliverables: [d, ...s.deliverables] }))
@@ -470,12 +521,13 @@ export const useStudio = create<StudioState>()(
     },
     {
       name: STUDIO_STORE_KEY,
-      version: 1,
+      version: 2,
+      migrate: (persisted, version) => migrateStudio(persisted, version) as unknown as StudioState,
       storage: persistentStorage,
       partialize: (s) => Object.fromEntries(DATA_KEYS.map((k) => [k, s[k]])) as unknown as StudioState,
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<StudioData>
-        return { ...current, ...p, settings: { ...current.settings, ...(p.settings ?? {}), rules: { ...current.settings.rules, ...(p.settings?.rules ?? {}) }, delivery: { ...current.settings.delivery, ...(p.settings?.delivery ?? {}) }, watermark: { ...current.settings.watermark, ...(p.settings?.watermark ?? {}) } } }
+        return { ...current, ...p, prefs: p.prefs ?? {}, settings: { ...current.settings, ...(p.settings ?? {}), library: { featured: { ...(p.settings?.library?.featured ?? {}) } }, rules: { ...current.settings.rules, ...(p.settings?.rules ?? {}) }, delivery: { ...current.settings.delivery, ...(p.settings?.delivery ?? {}) }, watermark: { ...current.settings.watermark, ...(p.settings?.watermark ?? {}) } } }
       },
     },
   ),

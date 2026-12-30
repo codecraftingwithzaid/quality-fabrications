@@ -54,16 +54,14 @@ export function useRun() {
 }
 
 export function useStudioLookups() {
-  const templates = useStudio((s) => s.templates)
   const materials = useStudio((s) => s.materials)
   const projects = useStudio((s) => s.projects)
   return React.useMemo(
     () => ({
-      template: new Map(templates.map((t) => [t.id, t])),
       material: new Map(materials.map((m) => [m.id, m])),
       project: new Map(projects.map((p) => [p.id, p])),
       materialStatus: new Map(materials.map((m) => [m.id, m.status] as const)),
     }),
-    [templates, materials, projects],
+    [materials, projects],
   )
 }

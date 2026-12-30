@@ -1,6 +1,6 @@
 import { dist2, dot2, norm2, perp2, sub2, toRad } from './math'
 import { shapeHandles } from './shapes'
-import { proj, projectionOf } from './views'
+import { BASIS, proj, projectionOf } from './views'
 import type { Anchor, DesignModel, Generated, Issue, Part, ProjectionKey, V2, V3, ViewKey } from './types'
 
 /**
@@ -28,11 +28,63 @@ export function linearLine(d: Extract<DimGeom, { kind: 'linear' }>) {
 const H: V2 = [1, 0]
 const V: V2 = [0, 1]
 
-/** Overall, bay, span, eave, ridge and pitch dimensions for a view. */
+/** Automatic dimensions of a view: shed dimensions, plus measured hints from parametric assemblies. */
 export function autoDims(gen: Generated, model: DesignModel, view: ViewKey): DimGeom[] {
+  if (!model.views.autoDims) return []
+  const shed = shedDims(gen, model, view)
+  return gen.assemblies ? [...shed, ...assemblyDims(gen, model, view)] : shed
+}
+
+/**
+ * Overall extents (designs without a shed) and the dimension hints each family emits. Hints are
+ * pairs of model points, so the values are always measured from the generated geometry.
+ */
+function assemblyDims(gen: Generated, model: DesignModel, view: ViewKey): DimGeom[] {
+  const pk = projectionOf(view, model)
+  const P = (p: V3) => proj(pk, p)
+  const nrm = BASIS[pk].n
+  const step = Math.max(300, model.setup.scale * 8)
+  const out: DimGeom[] = []
+  const { min, max } = gen.bounds
+  const box = [min[0], max[0]].flatMap((x) => [min[1], max[1]].flatMap((y) => [min[2], max[2]].map((z) => P([x, y, z]))))
+  const u0 = Math.min(...box.map((p) => p[0]))
+  const u1 = Math.max(...box.map((p) => p[0]))
+  const v0 = Math.min(...box.map((p) => p[1]))
+  const v1 = Math.max(...box.map((p) => p[1]))
+  const cu = (u0 + u1) / 2
+  const cv = (v0 + v1) / 2
+  let n = 0
+  const push = (p1: V2, p2: V2, dir: V2, offset: number) => {
+    const value = linearValue(p1, p2, dir)
+    if (value > 0.5 && !out.some((d) => d.kind === 'linear' && Math.abs(d.value - value) < 1 && d.dir[0] === dir[0] && d.dir[1] === dir[1] && Math.abs(d.offset - offset) < step)) out.push({ kind: 'linear', id: `auto:${view}:a${n++}`, p1, p2, dir, offset, value, auto: true })
+  }
+  if (!model.structure && gen.parts.some((p) => !p.hidden)) {
+    push([u0, v0], [u1, v0], H, -step * 2.6)
+    push([u0, v0], [u0, v1], V, step * 2.6)
+  }
+  for (const info of Object.values(gen.assemblies ?? {}))
+    for (const h of info.dims) {
+      const d: V3 = [h.b[0] - h.a[0], h.b[1] - h.a[1], h.b[2] - h.a[2]]
+      const L = Math.hypot(d[0], d[1], d[2])
+      if (L < 1 || Math.abs(d[0] * nrm[0] + d[1] * nrm[1] + d[2] * nrm[2]) / L > 0.05) continue
+      const p1 = P(h.a)
+      const p2 = P(h.b)
+      const dv = sub2(p2, p1)
+      const l2 = Math.hypot(dv[0], dv[1])
+      if (l2 < 1) continue
+      const k = step * (1.6 + 0.9 * h.level)
+      if (Math.abs(dv[1]) < l2 * 0.01) push(p1, p2, H, (p1[1] > cv ? 1 : -1) * k)
+      else if (Math.abs(dv[0]) < l2 * 0.01) push(p1, p2, V, (p1[0] > cu ? -1 : 1) * k)
+      else push(p1, p2, norm2(dv), h.side * k)
+    }
+  return out
+}
+
+/** Overall, bay, span, eave, ridge and pitch dimensions of the shed for a view (unchanged). */
+function shedDims(gen: Generated, model: DesignModel, view: ViewKey): DimGeom[] {
   const s = model.structure
   const k = gen.key
-  if (!s || !k || !model.views.autoDims) return []
+  if (!s || !k) return []
   const pk = projectionOf(view, model)
   const P = (p: V3) => proj(pk, p)
   const step = Math.max(300, model.setup.scale * 8)

@@ -1,6 +1,6 @@
 import { add, add2, applyM3, bbox2, dot, eulerToM3, hull, mul, mul2, norm2, perp2, sub2, type Box2 } from './math'
 import { isRound, profileHole, profileOutline } from './profiles'
-import { memberBasis, prismAxis, shapeCorners } from './shapes'
+import { insetPolygon, memberBasis, prismAxis, shapeCorners } from './shapes'
 import type { DesignModel, Generated, Part, PartCategory, ProjectionKey, V2, V3, ViewKey } from './types'
 
 /** Orthographic view bases: r = screen right, up = screen up, n = towards the viewer. */
@@ -138,6 +138,13 @@ export function partToPrim(part: Part, pk: ProjectionKey): Prim {
         for (const k of [1, -1]) lines.push([P(add(s.start, mul(w, k * off))), P(add(s.end, mul(w, k * off)))])
       }
     }
+  } else if (s.type === 'loft') {
+    const m = eulerToM3(s.rotation)
+    const ring = (poly: V2[], z: number) => poly.map(([x, y]) => P(add(s.origin, applyM3(m, [x, y, z]))))
+    const bottom = ring(s.bottom, 0)
+    const top = ring(s.top, s.height)
+    outline = hull([...bottom, ...top])
+    if (Math.abs(dot(prismAxis(s), b.n)) > 0.995) lines.push([...bottom, bottom[0]!], [...top, top[0]!])
   } else if (s.type === 'prism') {
     const ax = prismAxis(s)
     if (Math.abs(dot(ax, b.n)) > 0.995) {
@@ -168,6 +175,71 @@ export function partToPrim(part: Part, pk: ProjectionKey): Prim {
 }
 
 const OVERHEAD = new Set<PartCategory>(['roof-sheet', 'skylight', 'gutter'])
+
+/**
+ * True section of a hollow round member or a shell loft cut by the plane y = sy (section view
+ * coordinates). Returns the cut wall areas, or null when the part is not a shell parallel to the plane.
+ */
+export function shellSection(part: Part, sy: number): V2[][] | null {
+  const s = part.shape
+  const P = (p: V3): V2 => [p[0], p[2]]
+  if (s.type === 'member') {
+    if (s.profile.shape !== 'CHS' || s.profile.t * 2 >= s.profile.d) return null
+    const u = sub3(s.end, s.start)
+    const L = Math.hypot(u[0], u[1], u[2])
+    if (L < 1 || Math.abs(u[1] / L) > 0.05) return null
+    const e = Math.abs(sy - (s.start[1] + s.end[1]) / 2)
+    const ro = s.profile.d / 2
+    const ri = ro - s.profile.t
+    if (e >= ro) return null
+    const wo = Math.sqrt(ro * ro - e * e)
+    const wi = e < ri ? Math.sqrt(ri * ri - e * e) : 0
+    const q: V3 = [u[2] / L, 0, -u[0] / L]
+    const off = (p: V3, k: number): V2 => P([p[0] + q[0] * k, p[1], p[2] + q[2] * k])
+    if (wi <= 0) return [[off(s.start, -wo), off(s.end, -wo), off(s.end, wo), off(s.start, wo)]]
+    return [
+      [off(s.start, wi), off(s.end, wi), off(s.end, wo), off(s.start, wo)],
+      [off(s.start, -wo), off(s.end, -wo), off(s.end, -wi), off(s.start, -wi)],
+    ]
+  }
+  if (s.type !== 'loft' || !s.wall || s.wall <= 0) return null
+  const m = eulerToM3(s.rotation)
+  const ax = applyM3(m, [0, 0, 1])
+  if (Math.abs(ax[1]) > 0.05) return null
+  const q: V3 = [ax[2], 0, -ax[0]]
+  const K = 12
+  const chord = (poly: V2[], z: number): [V3, V3] | null => {
+    const w = poly.map(([x, y]) => add(s.origin, applyM3(m, [x, y, z])))
+    const hits: V3[] = []
+    for (let i = 0; i < w.length; i++) {
+      const a = w[i]!
+      const b = w[(i + 1) % w.length]!
+      if ((a[1] - sy) * (b[1] - sy) > 0 || Math.abs(b[1] - a[1]) < 1e-9) continue
+      const t = (sy - a[1]) / (b[1] - a[1])
+      hits.push([a[0] + (b[0] - a[0]) * t, sy, a[2] + (b[2] - a[2]) * t])
+    }
+    if (hits.length < 2) return null
+    hits.sort((p1, p2) => dot(p1, q) - dot(p2, q))
+    return [hits[0]!, hits[hits.length - 1]!]
+  }
+  const outer: [V3, V3][] = []
+  const inner: ([V3, V3] | null)[] = []
+  for (let k = 0; k <= K; k++) {
+    const t = k / K
+    const poly = s.bottom.map((p, i) => [p[0] + (s.top[i]![0] - p[0]) * t, p[1] + (s.top[i]![1] - p[1]) * t] as V2)
+    const o = chord(poly, s.height * t)
+    if (!o) return null
+    outer.push(o)
+    inner.push(chord(insetPolygon(poly, s.wall), s.height * t))
+  }
+  if (inner.some((c) => !c)) return [[...outer.map((c) => P(c[0])), ...outer.map((c) => P(c[1])).reverse()]]
+  const inn = inner as [V3, V3][]
+  return [
+    [...outer.map((c) => P(c[0])), ...inn.map((c) => P(c[0])).reverse()],
+    [...inn.map((c) => P(c[1])), ...outer.map((c) => P(c[1])).reverse()],
+  ]
+}
+const sub3 = (a: V3, b: V3): V3 => [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
 
 export interface ViewOptions {
   hiddenLayers?: Set<string>
@@ -207,6 +279,13 @@ export function projectView(gen: Generated, model: DesignModel, view: ViewKey, o
     } else if (zmax <= 1) style = 'hidden'
     const prim = partToPrim(part, pk)
     prim.style = style
+    if (style === 'cut' && pk === 'section' && part.category === 'shell') {
+      const cuts = shellSection(part, sy)
+      if (cuts) {
+        cuts.forEach((outline, i) => out.push({ ...prim, id: `${part.id}~${i}`, outline, lines: [], circle: undefined, hole: undefined, bbox: bbox2(outline) }))
+        continue
+      }
+    }
     if (style === 'overhead' || style === 'hidden') overlays.push(prim)
     else out.push(prim)
   }
@@ -235,21 +314,23 @@ export interface ViewGridLine {
 /** Structural grid lines (A, B / 1…n) as they appear in a view. */
 export function viewGrids(gen: Generated, model: DesignModel, view: ViewKey, ext: number): ViewGridLine[] {
   const s = model.structure
-  if (!s || !gen.key) return []
+  if (s ? !gen.key : !gen.grids.x.length && !gen.grids.y.length) return []
   const pk = projectionOf(view, model)
-  const top = gen.key.ridge
+  const top = gen.key?.ridge ?? gen.bounds.max[2]
+  const [x0, x1] = s ? [0, s.width] : [gen.bounds.min[0], gen.bounds.max[0]]
+  const [y0, y1] = s ? [0, s.length] : [gen.bounds.min[1], gen.bounds.max[1]]
   const out: ViewGridLine[] = []
   const P = (p: V3) => proj(pk, p)
   if (pk === 'floor' || pk === 'top') {
     for (const g of gen.grids.x) {
-      const a = P([g.pos, -ext, 0])
-      const b = P([g.pos, s.length + ext, 0])
-      out.push({ label: g.label, a, b, bubble: P([g.pos, -ext - ext * 0.35, 0]) })
+      const a = P([g.pos, y0 - ext, 0])
+      const b = P([g.pos, y1 + ext, 0])
+      out.push({ label: g.label, a, b, bubble: P([g.pos, y0 - ext - ext * 0.35, 0]) })
     }
     for (const g of gen.grids.y) {
-      const a = P([-ext, g.pos, 0])
-      const b = P([s.width + ext, g.pos, 0])
-      out.push({ label: g.label, a, b, bubble: P([-ext - ext * 0.35, g.pos, 0]) })
+      const a = P([x0 - ext, g.pos, 0])
+      const b = P([x1 + ext, g.pos, 0])
+      out.push({ label: g.label, a, b, bubble: P([x0 - ext - ext * 0.35, g.pos, 0]) })
     }
   } else if (pk === 'front' || pk === 'rear' || pk === 'section') {
     for (const g of gen.grids.x) out.push({ label: g.label, a: P([g.pos, 0, -ext]), b: P([g.pos, 0, top + ext * 0.4]), bubble: P([g.pos, 0, -ext - ext * 0.35]) })

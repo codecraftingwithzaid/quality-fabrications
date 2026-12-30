@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { eulerToM3, round } from '../model/math'
 import { profileHole, profileKey, profileOutline } from '../model/profiles'
-import { memberBasis } from '../model/shapes'
-import type { Part, PartShape, V3 } from '../model/types'
+import { insetPolygon, memberBasis } from '../model/shapes'
+import type { Part, PartShape, V2, V3 } from '../model/types'
 import type { StudioMaterial } from '../types'
 
 /**
@@ -22,7 +22,78 @@ export function geometryKey(shape: PartShape): string {
       return `c|${round(shape.radius, 0.1)}|${round(Math.hypot(shape.end[0] - shape.start[0], shape.end[1] - shape.start[1], shape.end[2] - shape.start[2]), 0.5)}`
     case 'prism':
       return `p|${shape.outline.map((p) => `${round(p[0], 0.5)},${round(p[1], 0.5)}`).join(';')}|${round(shape.height, 0.5)}`
+    case 'loft': {
+      const ring = (r: V2[]) => r.map((p) => `${round(p[0], 0.5)},${round(p[1], 0.5)}`).join(';')
+      return `l|${ring(shape.bottom)}|${ring(shape.top)}|${round(shape.height, 0.5)}|${round(shape.wall ?? 0, 0.1)}|${shape.open ? 1 : 0}`
+    }
   }
+}
+
+/** Ruled solid or shell between two polygons (local Z up). Round lofts get smooth side normals. */
+function loftGeometry(shape: Extract<PartShape, { type: 'loft' }>): THREE.BufferGeometry {
+  const n = shape.bottom.length
+  const h = Math.max(0.5, shape.height)
+  const smooth = n >= 12
+  const pos: number[] = []
+  const idx: number[] = []
+  const v = (p: V2, z: number) => {
+    pos.push(p[0], p[1], z)
+    return pos.length / 3 - 1
+  }
+  const side = (a: V2[], b: V2[], flip: boolean) => {
+    if (smooth) {
+      const ia = a.map((p) => v(p, 0))
+      const ib = b.map((p) => v(p, h))
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n
+        if (flip) idx.push(ia[i]!, ib[j]!, ia[j]!, ia[i]!, ib[i]!, ib[j]!)
+        else idx.push(ia[i]!, ia[j]!, ib[j]!, ia[i]!, ib[j]!, ib[i]!)
+      }
+      return
+    }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n
+      const q = [v(a[i]!, 0), v(a[j]!, 0), v(b[j]!, h), v(b[i]!, h)]
+      if (flip) idx.push(q[0]!, q[2]!, q[1]!, q[0]!, q[3]!, q[2]!)
+      else idx.push(q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!)
+    }
+  }
+  const cap = (ring: V2[], z: number, up: boolean) => {
+    const c: V2 = [ring.reduce((t, p) => t + p[0], 0) / n, ring.reduce((t, p) => t + p[1], 0) / n]
+    const ic = v(c, z)
+    const ir = ring.map((p) => v(p, z))
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n
+      if (up) idx.push(ic, ir[i]!, ir[j]!)
+      else idx.push(ic, ir[j]!, ir[i]!)
+    }
+  }
+  const rim = (o: V2[], inn: V2[], z: number, up: boolean) => {
+    const io = o.map((p) => v(p, z))
+    const ii = inn.map((p) => v(p, z))
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n
+      if (up) idx.push(io[i]!, io[j]!, ii[j]!, io[i]!, ii[j]!, ii[i]!)
+      else idx.push(io[i]!, ii[j]!, io[j]!, io[i]!, ii[i]!, ii[j]!)
+    }
+  }
+  side(shape.bottom, shape.top, false)
+  const wall = shape.wall ?? 0
+  if (wall > 0) {
+    const ib = insetPolygon(shape.bottom, wall)
+    const it = insetPolygon(shape.top, wall)
+    side(ib, it, true)
+    rim(shape.bottom, ib, 0, false)
+    rim(shape.top, it, h, true)
+  } else if (!shape.open) {
+    cap(shape.bottom, 0, false)
+    cap(shape.top, h, true)
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
 }
 
 function boxWithMmUv(sx: number, sy: number, sz: number) {
@@ -64,6 +135,8 @@ export function buildGeometry(shape: PartShape): THREE.BufferGeometry {
       const s = new THREE.Shape(shape.outline.map(([x, y]) => new THREE.Vector2(x, y)))
       return new THREE.ExtrudeGeometry(s, { depth: Math.max(0.5, shape.height), bevelEnabled: false })
     }
+    case 'loft':
+      return loftGeometry(shape)
   }
 }
 
@@ -82,7 +155,8 @@ export function partMatrix(shape: PartShape, out = new THREE.Matrix4()): THREE.M
       const m = eulerToM3(shape.rotation)
       return out.set(m[0], m[1], m[2], shape.center[0], m[3], m[4], m[5], shape.center[1], m[6], m[7], m[8], shape.center[2], 0, 0, 0, 1)
     }
-    case 'prism': {
+    case 'prism':
+    case 'loft': {
       const m = eulerToM3(shape.rotation)
       return out.set(m[0], m[1], m[2], shape.origin[0], m[3], m[4], m[5], shape.origin[1], m[6], m[7], m[8], shape.origin[2], 0, 0, 0, 1)
     }

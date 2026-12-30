@@ -1,9 +1,11 @@
 import { useBusiness } from '@/store/business-store'
 import { AccessError, can, studioRoleOf } from './access'
+import { generate } from './model/generate'
+import { geometryHash } from './model/geometry-hash'
 import { modelHash } from './model/serialize'
 import type { DesignModel } from './model/types'
 import { modelDb, revisionKey } from './store/model-db'
-import { summarize } from './store/seed'
+import { summarize } from './model/summary'
 import { useStudio } from './store/studio-store'
 import type { DrawingProject, Revision } from './types'
 
@@ -22,7 +24,8 @@ export async function submitRevision(args: { project: DrawingProject; model: Des
   const key = revisionKey(args.project.id, index)
   const snapshot = structuredClone(args.model)
   const hash = await modelHash(snapshot)
+  const geometry = await geometryHash(generate(snapshot))
   const createdAt = new Date().toISOString()
   await modelDb.putSnapshot(key, { model: snapshot, savedAt: createdAt, savedBy: args.actorId })
-  return useStudio.getState().addRevision({ projectId: args.project.id, index, description: args.description.trim(), notes: args.notes.trim(), authorId: args.actorId, createdAt, snapshotKey: key, hash, summary: summarize(snapshot) }, args.actorId)
+  return useStudio.getState().addRevision({ projectId: args.project.id, index, description: args.description.trim(), notes: args.notes.trim(), authorId: args.actorId, createdAt, snapshotKey: key, hash, geometryHash: geometry, summary: summarize(snapshot) }, args.actorId)
 }

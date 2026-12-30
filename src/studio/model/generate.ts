@@ -1,62 +1,11 @@
 import { add, applyM3, clamp, dist, eulerToM3, len, mul, norm, sub, subtractIntervals, toDeg, toRad } from './math'
 import { profileExtents } from './profiles'
 import { boundsOf, shapeCorners } from './shapes'
-import type { DesignModel, Element, Generated, GridLine, Issue, KeyValues, Layer, OpeningElement, Part, PartCategory, PartShape, Profile, StructureParams, V2, V3, WallSide } from './types'
+import { CATEGORY_LAYER, MAT } from './constants'
+import { assemblyParts } from './families/assembly'
+import type { AssemblyInfo, DesignModel, Element, Generated, GridLine, Issue, KeyValues, OpeningElement, Part, PartCategory, PartShape, Profile, StructureParams, V2, V3, WallSide } from './types'
 
-/* ----------------------------------------------------------------- Layers */
-export const LAYER = {
-  structure: 'ly-structure',
-  secondary: 'ly-secondary',
-  cladding: 'ly-cladding',
-  openings: 'ly-openings',
-  foundations: 'ly-foundations',
-  components: 'ly-components',
-  custom: 'ly-custom',
-  annotations: 'ly-annotations',
-  dimensions: 'ly-dimensions',
-} as const
-
-export const DEFAULT_LAYERS: Layer[] = [
-  { id: LAYER.structure, name: 'Primary structure', colour: '#4b5563', visible: true, locked: false, system: true },
-  { id: LAYER.secondary, name: 'Secondary members', colour: '#6b7280', visible: true, locked: false, system: true },
-  { id: LAYER.cladding, name: 'Cladding', colour: '#9ca3af', visible: true, locked: false, system: true },
-  { id: LAYER.openings, name: 'Openings', colour: '#2563eb', visible: true, locked: false, system: true },
-  { id: LAYER.foundations, name: 'Foundations', colour: '#78716c', visible: true, locked: false, system: true },
-  { id: LAYER.components, name: 'Components', colour: '#0f766e', visible: true, locked: false, system: true },
-  { id: LAYER.custom, name: 'Custom geometry', colour: '#b4541c', visible: true, locked: false, system: true },
-  { id: LAYER.annotations, name: 'Annotations', colour: '#111827', visible: true, locked: false, system: true },
-  { id: LAYER.dimensions, name: 'Dimensions', colour: '#111827', visible: true, locked: false, system: true },
-]
-
-export const CATEGORY_LAYER: Record<PartCategory, string> = {
-  column: LAYER.structure, rafter: LAYER.structure, truss: LAYER.structure, beam: LAYER.structure,
-  purlin: LAYER.secondary, girt: LAYER.secondary, bracing: LAYER.secondary, 'eave-strut': LAYER.secondary,
-  'base-plate': LAYER.foundations, 'connection-plate': LAYER.structure, stiffener: LAYER.structure, 'anchor-bolt': LAYER.foundations, foundation: LAYER.foundations,
-  'roof-sheet': LAYER.cladding, skylight: LAYER.cladding, gutter: LAYER.cladding, downpipe: LAYER.cladding, 'wall-panel': LAYER.cladding,
-  door: LAYER.openings, shutter: LAYER.openings, window: LAYER.openings, vent: LAYER.openings, louver: LAYER.openings, partition: LAYER.components,
-  stair: LAYER.components, platform: LAYER.components, handrail: LAYER.components, ladder: LAYER.components, walkway: LAYER.components, custom: LAYER.custom,
-}
-
-export const CATEGORY_LABELS: Record<PartCategory, string> = {
-  column: 'Columns', rafter: 'Rafters', truss: 'Trusses', beam: 'Beams', purlin: 'Purlins', girt: 'Girts', bracing: 'Bracing', 'eave-strut': 'Eave struts',
-  'base-plate': 'Base plates', 'connection-plate': 'Connection plates', stiffener: 'Stiffeners', 'anchor-bolt': 'Anchor bolts', foundation: 'Foundations (conceptual)',
-  'roof-sheet': 'Roof sheets', skylight: 'Skylights', gutter: 'Gutters', downpipe: 'Downpipes', 'wall-panel': 'Wall panels',
-  door: 'Doors', shutter: 'Shutters', window: 'Windows', vent: 'Ventilation openings', louver: 'Louvers', partition: 'Partitions',
-  stair: 'Staircases', platform: 'Platforms', handrail: 'Handrails', ladder: 'Ladders', walkway: 'Walkways', custom: 'Custom geometry',
-}
-
-/** Default material ids (seeded in the material library). */
-export const MAT = {
-  steel: 'mat-ms-primer',
-  galv: 'mat-galv',
-  roof: 'mat-roof-cc',
-  wall: 'mat-wall-cc',
-  skylight: 'mat-polycarbonate',
-  concrete: 'mat-concrete',
-  bolts: 'mat-galv',
-  glass: 'mat-glass',
-  alu: 'mat-aluminium',
-} as const
+export { CATEGORY_LABELS, CATEGORY_LAYER, DEFAULT_LAYERS, LAYER, MAT } from './constants'
 
 /* ------------------------------------------------------------- Roof line */
 export interface RoofGeom {
@@ -73,6 +22,14 @@ export function roofGeometry(p: StructureParams): RoofGeom {
   const t = Math.tan(toRad(clamp(p.roof.pitch, 0, 60)))
   let pts: V2[]
   let groups: number[][]
+  const spans = spanCount(p)
+  if (spans > 1 && p.roof.type === 'gable') {
+    const sw = W / spans
+    pts = [[0, e]]
+    for (let k = 0; k < spans; k++) pts.push([k * sw + sw / 2, e + (sw / 2) * t], [(k + 1) * sw, e])
+    groups = pts.slice(0, -1).map((_, i) => [i])
+    return { pts, groups, zAt: zAtOf(pts) }
+  }
   switch (p.roof.type) {
     case 'gable':
       pts = [[0, e], [W / 2, e + (W / 2) * t], [W, e]]
@@ -102,16 +59,23 @@ export function roofGeometry(p: StructureParams): RoofGeom {
       break
     }
   }
-  const zAt = (x: number) => {
-    if (x <= pts[0]![0]) return pts[0]![1]
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [x0, z0] = pts[i]!
-      const [x1, z1] = pts[i + 1]!
-      if (x <= x1) return x1 === x0 ? z1 : z0 + ((x - x0) / (x1 - x0)) * (z1 - z0)
-    }
-    return pts[pts.length - 1]![1]
+  return { pts, groups, zAt: zAtOf(pts) }
+}
+const zAtOf = (pts: V2[]) => (x: number) => {
+  if (x <= pts[0]![0]) return pts[0]![1]
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0] = pts[i]!
+    const [x1, z1] = pts[i + 1]!
+    if (x <= x1) return x1 === x0 ? z1 : z0 + ((x - x0) / (x1 - x0)) * (z1 - z0)
   }
-  return { pts, groups, zAt }
+  return pts[pts.length - 1]![1]
+}
+/** Number of equal spans (1 unless a gable or flat roof asks for more). */
+export const spanCount = (p: StructureParams) => (p.roof.type === 'gable' || p.roof.type === 'flat' ? Math.max(1, Math.min(8, Math.round(p.spans ?? 1))) : 1)
+/** x positions of internal column lines for multi-span sheds. */
+export const internalLines = (p: StructureParams) => {
+  const n = spanCount(p)
+  return Array.from({ length: n - 1 }, (_, k) => (p.width * (k + 1)) / n)
 }
 
 export interface GroupPath {
@@ -189,16 +153,30 @@ export function generate(model: DesignModel): Generated {
       applyOverrides(parts, model.overrides, s.materials.finish)
     }
   }
+  const assemblies: Record<string, AssemblyInfo> = {}
+  let assemblyGrids: Generated['grids'] | null = null
   for (const el of model.elements) {
+    if (el.kind === 'assembly') {
+      const r = assemblyParts(el, ctx)
+      parts.push(...r.parts)
+      issues.push(...r.issues)
+      if (r.info) assemblies[el.id] = r.info
+      if (!assemblyGrids && r.grids) assemblyGrids = r.grids
+      continue
+    }
     try {
       parts.push(...elementParts(el, ctx))
     } catch {
       issues.push({ id: `gen:${el.id}`, severity: 'error', category: 'geometry', message: `${el.name} could not be generated`, targets: [el.id] })
     }
   }
+  // Without a shed, the first assembly with a column grid provides the grid lines.
+  if (!s && assemblyGrids) grids = assemblyGrids
   const corners = parts.filter((p) => !p.hidden).flatMap((p) => shapeCorners(p.shape))
   const bounds = corners.length ? boundsOf(corners) : { min: [0, 0, 0] as V3, max: [10000, 10000, 3000] as V3 }
-  return { parts, grids, key, bounds, issues }
+  const out: Generated = { parts, grids, key, bounds, issues }
+  if (Object.keys(assemblies).length) out.assemblies = assemblies
+  return out
 }
 
 /** Hard problems that make the structure impossible to build. Range checks live in validate.ts. */
@@ -210,6 +188,9 @@ export function structureProblem(p: StructureParams): string | null {
   if (p.roof.type === 'curved' && !(p.roof.rise > 0)) return 'Curved roofs need a rise greater than zero'
   if (!Number.isFinite(p.roof.pitch) || p.roof.pitch < 0 || p.roof.pitch > 60) return 'Roof pitch must be between 0° and 60°'
   if (p.frame.system === 'truss' && !(p.frame.trussDepth > 0)) return 'Truss depth must be greater than zero'
+  if ((p.spans ?? 1) > 1 && p.roof.type !== 'gable' && p.roof.type !== 'flat') return 'Multiple spans need a gable or flat roof'
+  if ((p.spans ?? 1) > 8) return 'More than 8 spans is not supported'
+  if (p.crane?.enabled && !(p.crane.railLevel > 1000 && p.crane.railLevel < p.eaveHeight - 300)) return 'The crane rail level must be between 1 m and 300 mm below the eave'
   return null
 }
 
@@ -250,16 +231,25 @@ function buildStructure(p: StructureParams, elements: Element[], parts: Part[]) 
 
   /* Columns */
   const supports: { id: string; x: number; y: number; label: string }[] = []
+  const inner = internalLines(p)
+  const letter = (k: number) => String.fromCharCode(65 + k)
   ys.forEach((y, i) => {
     for (const [x, s] of [[0, 'L'], [W, 'R']] as const) {
       const id = `col:F${i + 1}:${s}`
-      member(id, 'column', `Column ${gx(x)}/${i + 1}`, [x, y, bpT], [x, y, colTop(x)], col, 0, M.steel, { frame: i + 1, grid: `${gx(x)}/${i + 1}` }, ['eaveHeight', 'frame.column'])
-      supports.push({ id, x, y, label: `${gx(x)}/${i + 1}` })
+      const g = inner.length && x > 0 ? letter(inner.length + 1) : gx(x)
+      member(id, 'column', `Column ${g}/${i + 1}`, [x, y, bpT], [x, y, colTop(x)], col, 0, M.steel, { frame: i + 1, grid: `${g}/${i + 1}` }, ['eaveHeight', 'frame.column'])
+      supports.push({ id, x, y, label: `${g}/${i + 1}` })
     }
+    inner.forEach((x, k) => {
+      const id = `col:F${i + 1}:M${k + 1}`
+      const g = letter(k + 1)
+      member(id, 'column', `Column ${g}/${i + 1}`, [x, y, bpT], [x, y, colTop(x)], col, 0, M.steel, { frame: i + 1, grid: `${g}/${i + 1}` }, ['spans', 'frame.column'])
+      supports.push({ id, x, y, label: `${g}/${i + 1}` })
+    })
   })
   /* End wall posts */
   const posts = clamp(Math.round(p.endWalls.posts), 0, 12)
-  const postXs = Array.from({ length: posts }, (_, k) => (W * (k + 1)) / (posts + 1))
+  const postXs = Array.from({ length: posts }, (_, k) => (W * (k + 1)) / (posts + 1)).filter((x) => !inner.some((c) => Math.abs(c - x) < 300))
   for (const [fi, y, side] of [[0, 0, 'front'], [bays, L, 'rear']] as const) {
     postXs.forEach((x, k) => {
       const id = `post:F${fi + 1}:${k + 1}`
@@ -282,6 +272,27 @@ function buildStructure(p: StructureParams, elements: Element[], parts: Part[]) 
       const a = roof.pts[j]!
       const b = roof.pts[j + 1]!
       member(`tc:F${i + 1}:${j + 1}`, 'truss', `Truss ${i + 1} top chord ${j + 1}`, [a[0], y, a[1]], [b[0], y, b[1]], p.frame.chord, 0, M.steel, { frame: i + 1 }, ['frame.trussDepth'])
+    }
+    if (inner.length) {
+      const nsp = inner.length + 1
+      const sw = W / nsp
+      const n = Math.max(2, Math.round(p.frame.trussPanels / nsp / 2) * 2)
+      for (let k = 0; k < nsp; k++) {
+        const x0 = k * sw
+        member(`bc:F${i + 1}:S${k + 1}`, 'truss', `Truss ${i + 1}.${k + 1} bottom chord`, [x0, y, H], [x0 + sw, y, H], p.frame.chord, 0, M.steel, { frame: i + 1 })
+        for (let q = 0; q <= n; q++) {
+          const x = x0 + (sw * q) / n
+          const top = roof.zAt(x)
+          if (top - H > 1) member(`tv:F${i + 1}:S${k + 1}:${q}`, 'truss', `Truss ${i + 1}.${k + 1} vertical ${q}`, [x, y, H], [x, y, top], p.frame.web, 0, M.steel, { frame: i + 1 })
+        }
+        for (let q = 0; q < n; q++) {
+          const xa = x0 + (sw * q) / n
+          const xb = x0 + (sw * (q + 1)) / n
+          const [a, b]: [V3, V3] = q < n / 2 ? [[xa, y, roof.zAt(xa)], [xb, y, H]] : [[xa, y, H], [xb, y, roof.zAt(xb)]]
+          member(`td:F${i + 1}:S${k + 1}:${q + 1}`, 'truss', `Truss ${i + 1}.${k + 1} diagonal ${q + 1}`, a, b, p.frame.web, 0, M.steel, { frame: i + 1 })
+        }
+      }
+      return
     }
     member(`bc:F${i + 1}`, 'truss', `Truss ${i + 1} bottom chord`, [0, y, H], [W, y, H], p.frame.chord, 0, M.steel, { frame: i + 1 })
     const n = Math.max(2, Math.round(p.frame.trussPanels / 2) * 2)
@@ -509,6 +520,23 @@ function buildStructure(p: StructureParams, elements: Element[], parts: Part[]) 
       }
     }
   }
+  /* Valley gutters (multi-span) */
+  if (inner.length && p.gutters.enabled && p.cladding.roof) {
+    const off = rafD / 2 + purD + pd / 2
+    for (const [k, x] of inner.entries()) member(`gut:V${k + 1}`, 'gutter', `Valley gutter ${letter(k + 1)}`, [x, 0, roof.zAt(x) + off - p.gutters.depth / 2], [x, L, roof.zAt(x) + off - p.gutters.depth / 2], { shape: 'RHS', b: p.gutters.width * 1.5, d: p.gutters.depth, t: 1.5 }, 0, M.secondary, {}, ['gutters', 'spans'])
+  }
+  /* Crane runway: brackets on the side columns, girders and rails (geometry only) */
+  const crane = p.crane
+  if (crane?.enabled) {
+    const g = crane.girder
+    const zg = crane.railLevel - g.d / 2
+    for (const [side, xc, xg] of [['L', 0, crane.offset], ['R', W, W - crane.offset]] as const) {
+      ys.forEach((y, i) => box(`crane:br:F${i + 1}:${side}`, 'connection-plate', `Crane bracket ${side === 'L' ? 'A' : 'B'}/${i + 1}`, [(xc + xg) / 2, y, crane.railLevel - g.d - 175], [Math.abs(xg - xc) + g.b, Math.max(250, g.b), 350], [0, 0, 0], M.steel, { frame: i + 1 }, ['crane']))
+      for (let b = 0; b < bays; b++) member(`crane:g:${side}:B${b + 1}`, 'beam', `Crane runway girder ${side === 'L' ? 'A' : 'B'} · bay ${b + 1}`, [xg, ys[b]!, zg], [xg, ys[b + 1]!, zg], g, 0, M.steel, { bay: b + 1 }, ['crane'])
+      member(`crane:rail:${side}`, 'beam', `Crane rail ${side === 'L' ? 'A' : 'B'}`, [xg, 0, crane.railLevel + 20], [xg, L, crane.railLevel + 20], { shape: 'FLAT', b: 50, d: 40, t: 50 }, 0, M.steel, {}, ['crane'])
+      for (const [e, y] of [['a', 150], ['b', L - 150]] as const) box(`crane:stop:${side}:${e}`, 'connection-plate', 'Crane end stop', [xg, y, crane.railLevel + 150], [g.b, 200, 300], [0, 0, 0], M.steel, {}, ['crane'])
+    }
+  }
   const slope0 = groupPath(roof, roof.groups[0]!).length
   const key: KeyValues = {
     eave: H,
@@ -522,7 +550,7 @@ function buildStructure(p: StructureParams, elements: Element[], parts: Part[]) 
     wallArea,
     columnHeights: [colTop(0), colTop(W)],
   }
-  const grids = { x: [{ label: 'A', pos: 0 }, { label: 'B', pos: W }], y: ys.map((y, i) => ({ label: String(i + 1), pos: y })) }
+  const grids = { x: inner.length ? [0, ...inner, W].map((x, k) => ({ label: letter(k), pos: x })) : [{ label: 'A', pos: 0 }, { label: 'B', pos: W }], y: ys.map((y, i) => ({ label: String(i + 1), pos: y })) }
   return { grids, key }
 }
 
@@ -620,6 +648,9 @@ export function elementParts(el: Element, ctx: StructureContext | null): Part[] 
     case 'prism':
       out.push(base('', el.name, { type: 'prism', origin: el.position, rotation: el.rotation, outline: el.outline, height: el.height }))
       break
+    case 'loft':
+      out.push(base('', el.name, { type: 'loft', origin: el.position, rotation: el.rotation, bottom: el.bottom, top: el.top, height: el.height, wall: el.wall, open: el.open }))
+      break
     case 'opening': {
       if (!ctx) break
       const alongX = el.wall === 'front' || el.wall === 'rear'
@@ -689,6 +720,9 @@ export function elementParts(el: Element, ctx: StructureContext | null): Part[] 
     }
     case 'handrail':
       rails('', el.start, el.end, el.height, el.postSpacing)
+      break
+    case 'assembly':
+      // Generated by assemblyParts() in generate().
       break
     case 'walkway': {
       const dir = sub(el.end, el.start)

@@ -5,7 +5,7 @@ import { commercialIndex, effectiveStatus, newOrder, orderLinesFor, orderTotals,
 import { createInvoiceFromOrder, createQuotationFromOrder } from '../commerce-actions'
 import { defaultStructure, newModel } from '../model/defaults'
 import { modelDb, revisionKey } from '../store/model-db'
-import { summarize } from '../store/seed'
+import { summarize } from '../model/summary'
 import { createStudioSeed, useStudio } from '../store/studio-store'
 import type { Deliverable } from '../types'
 
@@ -18,7 +18,7 @@ const CONTENT = 'u-anjali'
 
 const studio = () => useStudio.getState()
 const newProject = (actor = DESIGNER) =>
-  studio().createProject({ title: 'Test shed', clientId: 'c01', category: 'industrial-shed', designerId: DESIGNER, reviewerId: REVIEWER, summary: summarize(newModel(defaultStructure())), materialIds: [] }, actor)
+  studio().createProject({ title: 'Test shed', clientId: 'c01', category: 'sheds-warehouses', designerId: DESIGNER, reviewerId: REVIEWER, summary: summarize(newModel(defaultStructure())), materialIds: [] }, actor)
 
 beforeEach(() => {
   useStudio.setState(createStudioSeed())

@@ -6,6 +6,7 @@ import { validateModel } from '../model/validate'
 import { projectView, projectionOf, viewGrids, type Prim, type ViewGridLine } from '../model/views'
 import type { DesignModel, Element, Generated, Issue, Part, ViewKey } from '../model/types'
 import { useEditor } from '../store/editor-store'
+import { useTemplateLibrary } from '../library'
 import { useStudio } from '../store/studio-store'
 
 /* Single-entry caches shared by every component, so the model regenerates once per change. */
@@ -66,12 +67,12 @@ export function useValidation(): Issue[] {
   const gen = useGenerated()
   const materials = useStudio((s) => s.materials)
   const rules = useStudio((s) => s.settings.rules)
-  const templates = useStudio((s) => s.templates)
+  const { byId } = useTemplateLibrary()
+  const template = model?.meta.templateId ? byId.get(model.meta.templateId) : undefined
   return React.useMemo(() => {
     if (!model || !gen) return []
-    const ranges = templates.find((t) => t.id === model.meta.templateId)?.ranges
-    return validateModel(model, gen, { materials: new Map(materials.map((m) => [m.id, m.status])), rules, ranges })
-  }, [model, gen, materials, rules, templates])
+    return validateModel(model, gen, { materials: new Map(materials.map((m) => [m.id, m.status])), rules, ranges: template?.ranges, template })
+  }, [model, gen, materials, rules, template])
 }
 
 /** Resolved selection: elements, generated parts and annotations. */

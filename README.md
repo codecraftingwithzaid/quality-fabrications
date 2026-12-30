@@ -21,6 +21,8 @@ Requires Node 22.22+ (React Router 8). The admin is at `/admin`; on the sign-in 
 
 **Admin** — Dashboard (KPIs with definitions, date filters incl. custom range, trends, conversion, lead sources, follow-ups, active projects, payment position, activity), Analytics (website + business), Enquiries & Leads (table and drag-and-drop pipeline, detail page with notes, follow-ups, assignment, attachments, timeline, convert to client), Clients (GSTIN-validated profiles with tabs for enquiries, quotations, invoices, payments, projects, documents, notes), Quotations (builder with live A4 preview, send, accept, decline, duplicate, convert to invoice), Invoices (builder, detail with partial payments and history), Payments, Projects (8-stage milestone tracking), Documents, Portfolio (multi-image editor; drives the public projects pages), Services, Testimonials, Website Management (CMS incl. SEO with snippet preview), Google Business (all three connection states), Team & Permissions (role matrix), Company Settings (tax, bank, numbering, terms, data reset/export). Light and dark themes persist across reloads; Ctrl/⌘ K opens a command palette.
 
+**Design Studio** (`/admin/studio`) — engineering drawing projects inside the admin: a 2D and 3D editor on one parametric model, revisions with four-eyes review, watermarked drawing sets released through the existing quotations, invoices and payments, and a template library of 124 parametric starting points (105 functional, 13 partial, 6 catalogue only) across ten categories, from welding tables and stairs to sheds, tanks, towers and bridges. Templates are design starting points: default member sizes, connections and foundations are indicative and have not been designed or checked against any code. Details: [docs/design-studio.md](docs/design-studio.md), [docs/template-library-plan.md](docs/template-library-plan.md) and the generated [docs/template-support.md](docs/template-support.md).
+
 ### Behaviour worth knowing
 
 - **GST**: documents split CGST + SGST when the client's billing state is Madhya Pradesh (23), otherwise IGST. Totals round to the rupee and print the amount in words (lakh / crore).
@@ -55,12 +57,14 @@ scripts/       QA tooling (Playwright, uses the installed Chrome)
 ## Quality checks
 
 ```bash
+npm test          # unit tests (Vitest): Design Studio geometry, families, templates, store, documents
+node scripts/studio-flows.mjs  # Design Studio end-to-end: editor, revisions, sales, deliverables, template library
 npm run qa        # every route at 320–1920 px (+ dark admin): overflow, console errors, broken images
 npm run qa:flows  # end-to-end flows: sign-in, quote form → admin, theme persistence, palette,
                   # portfolio publish, quotation → invoice → partial payment, pipeline, mobile menu
 ```
 
-Both scripts expect the dev server on port 5173 (override with `QA_BASE`).
+The browser scripts expect the dev server on port 5173 (override with `QA_BASE`, for example `QA_BASE=http://localhost:4173` with `npm run preview`). `studio-flows.mjs` clears its own headless browser's storage first; it does not touch your browser.
 
 ## Before going live
 

@@ -1,4 +1,4 @@
-import { DEFAULT_LAYERS, MAT } from './generate'
+import { DEFAULT_LAYERS, MAT } from './constants'
 import { SCHEMA_VERSION, type DesignModel, type SheetDef, type SheetSize, type StructureParams, type ViewKey } from './types'
 
 /** The reference shed from the brief: 30 m × 15 m × 8 m, gable roof, 5 bays. */

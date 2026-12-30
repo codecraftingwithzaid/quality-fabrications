@@ -20,7 +20,8 @@ import { useBusiness } from '@/store/business-store'
 import { newOrder, orderLinesFor, orderTotals, releaseGate, watermarkFor } from '../commerce'
 import { createInvoiceFromOrder, createQuotationFromOrder } from '../commerce-actions'
 import { ConceptualBadge, Dimension, ModelPreview, ProjectStatusBadge, StudioGate, TEMPLATE_CATEGORY_META, metres } from '../components/ui'
-import { DiffList } from '../editor/dialogs'
+import { DiffList } from '../components/diff-list'
+import { TemplateThumb } from '../components/library-ui'
 import { useCommercialIndex, useEffectiveStatuses, useRun, useStudioAccess } from '../hooks'
 import { diffModels } from '../model/diff'
 import { generate } from '../model/generate'
@@ -28,8 +29,9 @@ import { parseModel } from '../model/serialize'
 import type { DesignModel } from '../model/types'
 import { validateModel } from '../model/validate'
 import { submitRevision } from '../revision-actions'
-import { generateDeliverable, loadRevisionModel, type DeliverableOptions } from '../sheets/generate'
+import { checkRevisionGeometry, generateDeliverable, loadRevisionModel, type DeliverableOptions } from '../sheets/generate'
 import { downloadBlob, fileDb, modelDb, workKey } from '../store/model-db'
+import { useTemplateLibrary } from '../library'
 import { useStudio } from '../store/studio-store'
 import type { Deliverable, DrawingProject, Revision } from '../types'
 
@@ -63,7 +65,7 @@ function ProjectPage() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const project = useStudio((s) => s.projects.find((p) => p.id === id))
-  const templates = useStudio((s) => s.templates)
+  const { byId: templates } = useTemplateLibrary()
   const access = useStudioAccess()
   const user = useCurrentUser()
   const run = useRun()
@@ -79,12 +81,11 @@ function ProjectPage() {
   useAdminTitle(project?.title ?? 'Drawing project')
   if (!project) return <EmptyState icon={<PencilRuler />} title="Drawing project not found" description="It may have been deleted." action={<Button asChild variant="outline"><Link to="/admin/studio/projects">All drawing projects</Link></Button>} />
   const tab = params.get('tab') ?? 'overview'
-  const template = templates.find((t) => t.id === project.templateId)
+  const template = project.templateId ? templates.get(project.templateId) : undefined
   const client = clients.get(project.clientId)
   const status = statuses.get(project.id) ?? project.status
   const projRevs = revisions.filter((r) => r.projectId === id).sort((a, b) => b.index - a.index)
   const approved = projRevs.some((r) => r.status === 'approved')
-  const structure = model?.structure ?? template?.params ?? null
   const bizProject = bizProjects.find((p) => p.id === project.businessProjectId)
   return (
     <>
@@ -134,7 +135,7 @@ function ProjectPage() {
         <TabsContent value="overview">
           <div className="grid gap-4 xl:grid-cols-12">
             <Card className="overflow-hidden xl:col-span-7">
-              <div className="drafting-grid h-80 border-b border-border bg-muted/30 p-4 text-foreground/80">{structure || model ? <ModelPreview structure={structure} elements={model?.elements ?? template?.elements} label={`${project.title} preview`} /> : null}</div>
+              <div className="drafting-grid h-80 border-b border-border bg-muted/30 p-4 text-foreground/80">{model ? <ModelPreview model={model} label={`${project.title} preview`} /> : template ? <TemplateThumb template={template} detail="full" label={`${project.title} preview (from the template)`} /> : null}</div>
               <CardContent className="grid gap-4 pt-4">
                 <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <Dimension label="Length" value={project.summary.length ? metres(project.summary.length) : '—'} />
@@ -154,7 +155,7 @@ function ProjectPage() {
                     <StatLine label="Business project" value={bizProject ? <Link to={`/admin/projects/${bizProject.id}`} className="hover:underline">{bizProject.name}</Link> : '—'} />
                     <StatLine label="Designer" value={<MemberChip member={members.get(project.designerId)} />} />
                     <StatLine label="Reviewer" value={<MemberChip member={members.get(project.reviewerId ?? '')} />} />
-                    <StatLine label="Template" value={template ? <Link to={`/admin/studio/templates/${template.id}`} className="hover:underline">{template.name} · v{project.templateVersion ?? template.version}</Link> : TEMPLATE_CATEGORY_META[project.category].label} />
+                    <StatLine label="Template" value={template ? <><Link to={`/admin/studio/templates/${template.id}`} className="hover:underline">{template.name} · v{project.templateVersion ?? template.version}</Link>{(project.templateVersion ?? 1) < template.version && <span className="ml-1.5 text-xs font-normal text-muted-foreground">(v{template.version} available)</span>}</> : TEMPLATE_CATEGORY_META[project.category].label} />
                     <StatLine label="Due" value={<DueText date={project.dueDate} done={['delivered', 'archived'].includes(project.status)} />} />
                     <StatLine label="Created" value={`${formatDate(project.createdAt)} · ${members.get(project.createdBy)?.name ?? ''}`} />
                     <StatLine label="Updated" value={relativeTime(project.updatedAt)} />
@@ -664,13 +665,25 @@ function DeliverablesTab({ project, revisions }: { project: DrawingProject; revi
   const [override, setOverride] = React.useState('')
   const [progress, setProgress] = React.useState<string | null>(null)
   const rev = revisions.find((r) => r.id === revId)
+  const [geometry, setGeometry] = React.useState<'checking' | 'same' | 'changed' | 'unchecked' | 'error'>('checking')
+  React.useEffect(() => {
+    if (!rev) return
+    let alive = true
+    setGeometry('checking')
+    checkRevisionGeometry(rev).then((g) => alive && setGeometry(g), () => alive && setGeometry('error'))
+    return () => {
+      alive = false
+    }
+  }, [rev?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const drift = geometry === 'changed'
+  const blocked = !gate.ok || drift
   const canClean = access.can('deliverable.download') || access.can('deliverable.release')
-  const wm = mode === 'preview' || !canClean ? 'preview' : watermarkFor(gate.ok || (override.trim().length >= 10 && access.can('deliverable.override')) ? { ...gate, ok: true } : gate, settings.watermark.paidPolicy, 'release')
+  const wm = mode === 'preview' || !canClean ? 'preview' : watermarkFor(!blocked || (override.trim().length >= 10 && access.can('deliverable.override')) ? { ...gate, ok: true } : { ...gate, ok: false }, settings.watermark.paidPolicy, 'release')
   const generateNow = async () => {
     if (!rev) return toast.error('Choose a revision')
     setProgress('Starting…')
     try {
-      const d = await generateDeliverable({ project, revision: rev, options: opts, watermark: wm, actorId: user.id, override: !gate.ok && wm !== 'preview' ? override : undefined, onProgress: setProgress })
+      const d = await generateDeliverable({ project, revision: rev, options: opts, watermark: wm, actorId: user.id, override: blocked && wm !== 'preview' ? override : undefined, onProgress: setProgress })
       toast.success(`${d.title} generated`, { description: `${d.files.length} file${d.files.length === 1 ? '' : 's'} stored in this browser.` })
       setOverride('')
     } catch (e) {
@@ -688,6 +701,11 @@ function DeliverablesTab({ project, revisions }: { project: DrawingProject; revi
             <p className="flex items-center gap-1.5 font-semibold">{gate.ok ? <BadgeCheck className="size-4" /> : <Lock className="size-4" />} {gate.ok ? 'Release gate open: approved and paid' : 'Release gate closed — previews are watermarked'}</p>
             {!gate.ok && <ul className="mt-1 list-disc pl-5">{gate.reasons.map((r) => <li key={r}>{r}</li>)}</ul>}
           </div>
+          {rev && (
+            <p className={drift ? 'rounded-md bg-danger-soft px-3 py-2 text-[13px] text-danger' : 'text-[12.5px] text-muted-foreground'} role={drift ? 'alert' : 'status'}>
+              {geometry === 'checking' ? `Checking the geometry of revision ${rev.label}…` : geometry === 'same' ? `Geometry check: revision ${rev.label} regenerates exactly as reviewed.` : geometry === 'unchecked' ? `Geometry check not available: revision ${rev.label} was submitted before geometry fingerprints were recorded.` : geometry === 'error' ? `Revision ${rev.label} could not be checked. Its snapshot may be missing from this browser.` : `Revision ${rev.label} regenerates differently from the geometry that was reviewed, because a Studio generator changed. Release sets are blocked until a new revision is reviewed, or an administrator overrides with a reason.`}
+            </p>
+          )}
           {!candidates.length ? (
             <p className="text-[13px] text-muted-foreground">Submit a revision first (Revisions tab).</p>
           ) : (
@@ -713,8 +731,8 @@ function DeliverablesTab({ project, revisions }: { project: DrawingProject; revi
                   </label>
                 ))}
               </fieldset>
-              {mode === 'release' && !gate.ok && access.can('deliverable.override') && settings.delivery.allowOverride && (
-                <Field label="Override reason (administrators only)" hint="Required to release without approval or payment. It is written to the audit log.">
+              {mode === 'release' && blocked && access.can('deliverable.override') && settings.delivery.allowOverride && (
+                <Field label="Override reason (administrators only)" hint={drift ? "Required to release geometry that changed after review. It is written to the audit log." : "Required to release without approval or payment. It is written to the audit log."}>
                   <Textarea rows={2} value={override} onChange={(e) => setOverride(e.target.value)} placeholder="Example: payment received by cheque, pending clearance" />
                 </Field>
               )}
@@ -771,6 +789,7 @@ export function DeliverableList({ items, showProject }: { items: Deliverable[]; 
                 <Badge size="sm" tone={state.tone}>{state.label}</Badge>
                 <Badge size="sm" tone={d.watermark === 'preview' ? 'warning' : 'success'}>{d.watermark === 'preview' ? 'Watermarked' : d.watermark === 'company' ? 'Company mark' : 'Clean'}</Badge>
                 {d.override && <Badge size="sm" tone="danger" dot title={d.override.reason}>Override</Badge>}
+                {d.geometry === 'changed' && <Badge size="sm" tone="danger" title="The regenerated geometry differed from the reviewed revision">Geometry changed after review</Badge>}
               </div>
             </div>
             <ul className="mt-3 grid gap-1">

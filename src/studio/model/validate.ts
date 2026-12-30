@@ -1,17 +1,27 @@
 import { ELEMENT_RULES } from './components'
 import { danglingAnnotations } from './dimensions'
-import { structureContext } from './generate'
+import { internalLines, structureContext } from './generate'
 import { profileProblem } from './profiles'
 import { boundsOf, shapeCorners } from './shapes'
 import { dist } from './math'
 import type { DesignModel, Element, Generated, Issue, OpeningElement, Part, V3 } from './types'
-import type { StudioSettings, TemplateRanges } from '../types'
+import { getPath } from './components'
+import type { DrawingTemplate, ParamTarget, StudioSettings, TemplateRanges } from '../types'
 
 export interface ValidationContext {
   /** Material id -> status. Missing ids are reported. */
   materials: Map<string, 'active' | 'archived'>
   ranges?: TemplateRanges
   rules?: StudioSettings['rules']
+  /** Template the design was created from: prepared-for ranges and template checks. */
+  template?: Pick<DrawingTemplate, 'parameters' | 'rules'>
+}
+
+function targetValue(model: DesignModel, t: ParamTarget): unknown {
+  if (t.to === 'structure') return model.structure ? getPath(model.structure, t.path) : undefined
+  const el = model.elements.find((e) => e.id === t.element)
+  const v = el ? getPath(el, t.path) : undefined
+  return typeof v === 'number' ? (v - (t.offset ?? 0)) / (t.scale ?? 1) : v
 }
 
 const fmt = (mm: number) => (Math.abs(mm) >= 1000 ? `${(mm / 1000).toLocaleString('en-IN', { maximumFractionDigits: 2 })} m` : `${Math.round(mm)} mm`)
@@ -77,6 +87,7 @@ export function validateModel(model: DesignModel, gen: Generated, ctx: Validatio
     const wallLength = (w: OpeningElement['wall']) => (w === 'front' || w === 'rear' ? s.width : s.length)
     const ys = gen.grids.y.map((g) => g.pos)
     const postXs = Array.from({ length: Math.max(0, Math.round(s.endWalls.posts)) }, (_, k) => (s.width * (k + 1)) / (s.endWalls.posts + 1))
+    postXs.push(...internalLines(s))
     for (const o of openings) {
       const a = o.offset - o.width / 2
       const b = o.offset + o.width / 2
@@ -136,6 +147,7 @@ export function validateModel(model: DesignModel, gen: Generated, ctx: Validatio
   }
   for (const b of elBounds) {
     if (b.el.kind === 'member' || b.el.kind === 'arc' || b.el.kind === 'handrail') continue
+    if (gen.assemblies?.[b.id]?.attached) continue
     if (b.box.min[2] > 25) {
       const below = structureBoxes.some((o) => o.el !== b.id && o.box.max[2] <= b.box.min[2] + 25 && o.box.max[2] >= b.box.min[2] - 400 && o.box.min[0] < b.box.max[0] && o.box.max[0] > b.box.min[0] && o.box.min[1] < b.box.max[1] && o.box.max[1] > b.box.min[1])
       if (!below) add({ id: `float:${b.id}`, severity: 'warning', category: 'geometry', message: `${b.el.name} is floating ${fmt(b.box.min[2])} above the ground with nothing below it`, targets: [b.id] })
@@ -164,6 +176,24 @@ export function validateModel(model: DesignModel, gen: Generated, ctx: Validatio
   const groupIds = new Set(model.groups.map((g) => g.id))
   const badGroup = model.elements.filter((e) => e.groupId && !groupIds.has(e.groupId))
   if (badGroup.length) add({ id: 'bad-group', severity: 'warning', category: 'references', message: 'Some elements refer to a group that no longer exists', targets: badGroup.map((e) => e.id) })
+  /* Template ranges and checks for assembly parameters (shed ranges are checked above) */
+  const t = ctx.template
+  if (t) {
+    const NUMERIC = new Set(['length', 'angle', 'count', 'number'])
+    for (const p of t.parameters) {
+      if (p.target.to !== 'element' || !p.range || !NUMERIC.has(p.kind)) continue
+      const v = targetValue(model, p.target)
+      if (typeof v !== 'number') continue
+      const f = (n: number) => (p.kind === 'angle' ? `${Math.round(n * 10) / 10}°` : p.kind === 'length' ? fmt(n) : String(Math.round(n * 100) / 100))
+      if (v < p.range[0] - 1e-6 || v > p.range[1] + 1e-6) add({ id: `range:${p.key}`, severity: 'warning', category: 'configuration', message: `${p.label} ${f(v)} is outside the template range ${f(p.range[0])} – ${f(p.range[1])}`, targets: [p.target.element], hint: 'Templates define the sizes they were prepared for. Out-of-range designs need extra review.' })
+    }
+    for (const r of t.rules) {
+      const el = r.element ?? 'main'
+      const v = r.metric ? gen.assemblies?.[el]?.metrics[r.metric] : r.param ? targetValue(model, { to: 'element', element: el, path: `params.${r.param}` }) : undefined
+      if (typeof v !== 'number') continue
+      if ((r.min !== undefined && v < r.min) || (r.max !== undefined && v > r.max)) add({ id: `trule:${r.id}`, severity: r.severity, category: 'rules', message: `${r.message} (${Math.round(v * 10) / 10})`, targets: [el], hint: 'Template check. It is guidance, not a structural or code check.' })
+    }
+  }
   issues.push(...danglingAnnotations(model, gen))
   return dedupe(issues)
 }
@@ -209,6 +239,10 @@ export function elementProblems(el: Element): string[] {
     case 'prism':
       if (el.outline.length < 3) out.push('!outline needs at least three points')
       if (!pos(el.height)) out.push('!extrusion must be greater than zero')
+      break
+    case 'loft':
+      if (el.bottom.length < 3 || el.bottom.length !== el.top.length) out.push('!both outlines need the same number of points (three or more)')
+      if (!pos(el.height)) out.push('!height must be greater than zero')
       break
     case 'opening':
       if (!pos(el.width) || !pos(el.height)) out.push('!width and height must be greater than zero')

@@ -1,0 +1,10002 @@
+{
+ "models": {
+  "tpl-industrial-shed": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-is-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 7500,
+     "width": 4000,
+     "height": 4500,
+     "sill": 0
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgl-3",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-0",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgl-1",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgl-2",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgl-6",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-4",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-5",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgl-b",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-7",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-8",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-9",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-a",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgl-e",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-c",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-d",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgl-g",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-f",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-warehouse": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      35000,
+      65000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 60000,
+    "width": 30000,
+    "eaveHeight": 10000,
+    "bays": 8,
+    "roof": {
+     "type": "gable",
+     "pitch": 6,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 600,
+      "b": 220,
+      "t": 10,
+      "tf": 16
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 550,
+      "b": 200,
+      "t": 9,
+      "tf": 14
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 4,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1500,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 700,
+     "width": 400,
+     "thickness": 25
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 2000,
+     "width": 2000,
+     "depth": 1000
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": true,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 6,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-wh-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 9000,
+     "width": 5000,
+     "height": 6000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-wh-sh2",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 21000,
+     "width": 5000,
+     "height": 6000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-wh-d1",
+     "name": "Door",
+     "category": "door",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "door",
+     "wall": "left",
+     "offset": 11250,
+     "width": 1000,
+     "height": 2100,
+     "sill": 0
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3750,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      10000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgl-k",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-h",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgl-i",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgl-j",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgl-n",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-l",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-m",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgl-s",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-o",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-p",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-q",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-r",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgl-v",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-t",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgl-u",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgl-x",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-w",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-factory": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      29000,
+      53000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 48000,
+    "width": 24000,
+    "eaveHeight": 9000,
+    "bays": 8,
+    "roof": {
+     "type": "gable",
+     "pitch": 8,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 500,
+      "b": 200,
+      "t": 9,
+      "tf": 14
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 450,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 3,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": true,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-f-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 9000,
+     "width": 5000,
+     "height": 5500,
+     "sill": 0
+    },
+    {
+     "id": "tpl-f-w1",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 9000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    },
+    {
+     "id": "tpl-f-w2",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 21000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    },
+    {
+     "id": "tpl-f-w3",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 33000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      9000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgl-11",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgl-y",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgl-z",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgl-10",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-14",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-12",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-13",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-19",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-15",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-16",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-17",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-18",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-1c",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1a",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1b",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-1e",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1d",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-steel-structure": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      23000,
+      41000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 36000,
+    "width": 18000,
+    "eaveHeight": 7000,
+    "bays": 6,
+    "roof": {
+     "type": "gable",
+     "pitch": 12,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "truss",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 10,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      7000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-1i",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1f",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-1g",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-1h",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-1l",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1j",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1k",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-1q",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1m",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1n",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1o",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1p",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-1t",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1r",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-1s",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-1v",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1u",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-commercial-shed": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      17000,
+      25000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 20000,
+    "width": 12000,
+    "eaveHeight": 5000,
+    "bays": 4,
+    "roof": {
+     "type": "mono",
+     "pitch": 5,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 2,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-cs-d1",
+     "name": "Entrance door",
+     "category": "door",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "door",
+     "wall": "front",
+     "offset": 3000,
+     "width": 2000,
+     "height": 2400,
+     "sill": 0
+    },
+    {
+     "id": "tpl-cs-w1",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 7500,
+     "width": 2000,
+     "height": 1500,
+     "sill": 1000
+    },
+    {
+     "id": "tpl-cs-w2",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 12500,
+     "width": 2000,
+     "height": 1500,
+     "sill": 1000
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 2500,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      5000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-1z",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-1w",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-1x",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-1y",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-22",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-20",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-21",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-27",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-23",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-24",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-25",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-26",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-2a",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-28",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-29",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-2c",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2b",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-parking-shed": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      11000,
+      30000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 25000,
+    "width": 6000,
+    "eaveHeight": 3000,
+    "bays": 5,
+    "roof": {
+     "type": "mono",
+     "pitch": 5,
+     "rise": 2500,
+     "overhang": 400,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "RHS",
+      "d": 200,
+      "b": 200,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 0,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": false,
+     "ends": false
+    },
+    "bracing": {
+     "roof": true,
+     "walls": false,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 350,
+     "width": 350,
+     "thickness": 16
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1000,
+     "width": 1000,
+     "depth": 800
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "none",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 2500,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      3000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-2g",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2d",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-2e",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-2f",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-2j",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2h",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2i",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-2o",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2k",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2l",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2m",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2n",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-2r",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2p",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2q",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-2t",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2s",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-agricultural-shed": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      17000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 12000,
+    "eaveHeight": 5000,
+    "bays": 6,
+    "roof": {
+     "type": "curved",
+     "pitch": 10,
+     "rise": 2000,
+     "overhang": 500,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "partial",
+     "wallHeight": 1500,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 2500,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      5000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-2x",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2u",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-2v",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-2w",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-30",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-2y",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-2z",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-35",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-31",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-32",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-33",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-34",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-38",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-36",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-37",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-3a",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-39",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-workshop": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      17000,
+      23000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 18000,
+    "width": 12000,
+    "eaveHeight": 6000,
+    "bays": 3,
+    "roof": {
+     "type": "gable",
+     "pitch": 15,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 350,
+      "b": 170,
+      "t": 8,
+      "tf": 11
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-ws-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 3000,
+     "width": 3500,
+     "height": 4000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-ws-pl",
+     "name": "Mezzanine platform",
+     "category": "platform",
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "presetId": "cp-platform",
+     "materialId": "mat-checker",
+     "kind": "platform",
+     "position": [
+      9000,
+      14500,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      5000,
+      4000
+     ],
+     "height": 3000,
+     "deck": 8,
+     "handrailSides": [
+      "n",
+      "e",
+      "w"
+     ]
+    },
+    {
+     "id": "tpl-ws-st",
+     "name": "Mezzanine stair",
+     "category": "stair",
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "presetId": "cp-stair",
+     "kind": "stair",
+     "position": [
+      7200,
+      8500,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "width": 1000,
+     "rise": 3000,
+     "going": 250,
+     "maxRiser": 180,
+     "handrails": true
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      6000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-3e",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3b",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-3c",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-3d",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-3h",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3f",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3g",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-3m",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3i",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3j",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3k",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3l",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-3p",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3n",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3o",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-3r",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3q",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-storage": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      15000,
+      29000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 24000,
+    "width": 10000,
+    "eaveHeight": 5000,
+    "bays": 4,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [
+    {
+     "id": "tpl-st-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 2500,
+     "width": 3500,
+     "height": 4000,
+     "sill": 0
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      5000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-3v",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3s",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-3t",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-3u",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-3y",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3w",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-3x",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-43",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-3z",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-40",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-41",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-42",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-46",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-44",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-45",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-48",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-47",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "tpl-custom": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      13000,
+      17000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 12000,
+    "width": 8000,
+    "eaveHeight": 4500,
+    "bays": 2,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 0,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": false,
+     "ends": false
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": false,
+     "walls": "none",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": false,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      4500
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-4c",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-49",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-4a",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-4b",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-4f",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4d",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4e",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-4k",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4g",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4h",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4i",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4j",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-4n",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4l",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4m",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-4p",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4o",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-flat": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "flat",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-4t",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4q",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-4r",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-4s",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-4w",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4u",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4v",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-51",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-4x",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4y",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-4z",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-50",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-54",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-52",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-53",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-56",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-55",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-mono-truss": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "mono",
+     "pitch": 6,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "truss",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-5a",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-57",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-58",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-59",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-5d",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5b",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5c",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-5i",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5e",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5f",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5g",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5h",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-5l",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5j",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5k",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-5n",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5m",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-curved-truss": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "curved",
+     "pitch": 10,
+     "rise": 2200,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "truss",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-5r",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5o",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-5p",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-5q",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-5u",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5s",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5t",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-5z",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-5v",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5w",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5x",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-5y",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-62",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-60",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-61",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-64",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-63",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-partial-alt": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "alternate",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "partial",
+     "wallHeight": 2500,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": true,
+     "everyNthBay": 1,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-68",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-65",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-66",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-67",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-6b",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-69",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6a",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-6g",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6c",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6d",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6e",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6f",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-6j",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6h",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6i",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-6l",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6k",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-open-all": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": false,
+     "ends": false
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "all",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": false,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": false,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": false,
+     "walls": "none",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": false,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-6p",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6m",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-6n",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-6o",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-6s",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6q",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6r",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-6x",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6t",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6u",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6v",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6w",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-70",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-6y",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-6z",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-72",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-71",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "v-one-bay": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      11000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 6000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 1,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 0,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {},
+   "elements": [],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-76",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-73",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-74",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-75",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-79",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-77",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-78",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-7e",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7a",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7b",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7c",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7d",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-7h",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7f",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7g",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-7j",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7i",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "every-kind": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      20000,
+      35000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "overrides": {
+    "pur:B2:1.3": {
+     "hidden": true
+    },
+    "col:F3:L": {
+     "profile": {
+      "shape": "I",
+      "d": 500,
+      "b": 200,
+      "t": 9,
+      "tf": 14
+     },
+     "materialId": "mat-ms-redoxide"
+    },
+    "raf:F2:1": {
+     "locked": true,
+     "note": "Check"
+    }
+   },
+   "elements": [
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-mem",
+     "name": "Member",
+     "category": "custom",
+     "kind": "member",
+     "start": [
+      2000,
+      3000,
+      0
+     ],
+     "end": [
+      2000,
+      3000,
+      2500
+     ],
+     "profile": {
+      "shape": "RHS",
+      "d": 100,
+      "b": 100,
+      "t": 5
+     },
+     "roll": 0
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-arc",
+     "name": "Arc",
+     "category": "custom",
+     "kind": "arc",
+     "position": [
+      5000,
+      4000,
+      2000
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "radius": 1500,
+     "startAngle": 0,
+     "endAngle": 180,
+     "profile": {
+      "shape": "CHS",
+      "d": 60,
+      "b": 60,
+      "t": 3
+     },
+     "segments": 12
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-box",
+     "name": "Block",
+     "category": "custom",
+     "kind": "box",
+     "position": [
+      8000,
+      6000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      30
+     ],
+     "size": [
+      1200,
+      800,
+      600
+     ]
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-cyl",
+     "name": "Cylinder",
+     "category": "custom",
+     "kind": "cylinder",
+     "position": [
+      11000,
+      9000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "radius": 400,
+     "height": 1800
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-prism",
+     "name": "Prism",
+     "category": "custom",
+     "kind": "prism",
+     "position": [
+      4000,
+      20000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      15
+     ],
+     "outline": [
+      [
+       0,
+       0
+      ],
+      [
+       1500,
+       0
+      ],
+      [
+       1500,
+       900
+      ],
+      [
+       700,
+       1400
+      ],
+      [
+       0,
+       900
+      ]
+     ],
+     "height": 300
+    },
+    {
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-door",
+     "name": "Door",
+     "category": "door",
+     "kind": "opening",
+     "type": "door",
+     "wall": "left",
+     "offset": 9000,
+     "width": 1000,
+     "height": 2100,
+     "sill": 0
+    },
+    {
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-win",
+     "name": "Window",
+     "category": "window",
+     "kind": "opening",
+     "type": "window",
+     "wall": "right",
+     "offset": 15000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    },
+    {
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-lou",
+     "name": "Louver",
+     "category": "louver",
+     "kind": "opening",
+     "type": "louver",
+     "wall": "rear",
+     "offset": 5000,
+     "width": 1200,
+     "height": 900,
+     "sill": 4500
+    },
+    {
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-sh",
+     "name": "Shutter",
+     "category": "shutter",
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 7500,
+     "width": 4000,
+     "height": 4500,
+     "sill": 0
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-stair",
+     "name": "Stair",
+     "category": "stair",
+     "kind": "stair",
+     "position": [
+      3000,
+      12000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "width": 1000,
+     "rise": 3000,
+     "going": 250,
+     "maxRiser": 180,
+     "handrails": true
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-plat",
+     "name": "Platform",
+     "category": "platform",
+     "kind": "platform",
+     "position": [
+      6000,
+      16000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      5000,
+      4000
+     ],
+     "height": 3000,
+     "deck": 8,
+     "handrailSides": [
+      "n",
+      "e"
+     ]
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-lad",
+     "name": "Ladder",
+     "category": "ladder",
+     "kind": "ladder",
+     "position": [
+      12000,
+      25000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "height": 4000,
+     "width": 450,
+     "rungSpacing": 300
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-rail",
+     "name": "Handrail",
+     "category": "handrail",
+     "kind": "handrail",
+     "start": [
+      1000,
+      27000,
+      0
+     ],
+     "end": [
+      7000,
+      27000,
+      0
+     ],
+     "height": 1100,
+     "postSpacing": 1500
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-walk",
+     "name": "Walkway",
+     "category": "walkway",
+     "kind": "walkway",
+     "start": [
+      1000,
+      28500,
+      2500
+     ],
+     "end": [
+      9000,
+      28500,
+      2500
+     ],
+     "width": 900,
+     "handrails": true
+    }
+   ],
+   "groups": [],
+   "annotations": [
+    {
+     "id": "g-dim",
+     "type": "dim-linear",
+     "view": "front",
+     "layerId": "ly-dimensions",
+     "visible": true,
+     "locked": false,
+     "a": {
+      "pt": [
+       0,
+       0
+      ],
+      "ref": {
+       "id": "col:F1:L",
+       "handle": "start"
+      }
+     },
+     "b": {
+      "pt": [
+       15000,
+       0
+      ],
+      "ref": {
+       "id": "col:F1:R",
+       "handle": "start"
+      }
+     },
+     "offset": -1500,
+     "orient": "h"
+    },
+    {
+     "id": "g-txt",
+     "type": "text",
+     "view": "floor",
+     "layerId": "ly-annotations",
+     "visible": true,
+     "locked": false,
+     "at": [
+      5000,
+      -3000
+     ],
+     "text": "Note",
+     "size": 3.5,
+     "rotation": 0
+    },
+    {
+     "id": "g-ldr",
+     "type": "leader",
+     "view": "front",
+     "layerId": "ly-annotations",
+     "visible": true,
+     "locked": false,
+     "tip": [
+      7500,
+      4000
+     ],
+     "at": [
+      9000,
+      6000
+     ],
+     "text": "Shutter"
+    }
+   ],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      8000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgm-7n",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7k",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgm-7l",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgm-7m",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgm-7q",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7o",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7p",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgm-7v",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7r",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7s",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7t",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7u",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgm-7y",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7w",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgm-7x",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgm-80",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgm-7z",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  },
+  "free-geometry": {
+   "schema": 1,
+   "units": {
+    "display": "mm",
+    "decimals": 0
+   },
+   "setup": {
+    "scale": 100,
+    "boundary": {
+     "enabled": false,
+     "min": [
+      -5000,
+      -5000
+     ],
+     "max": [
+      15000,
+      15000
+     ]
+    },
+    "workElevation": 0
+   },
+   "structure": null,
+   "overrides": {},
+   "elements": [
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-mem",
+     "name": "Member",
+     "category": "custom",
+     "kind": "member",
+     "start": [
+      2000,
+      3000,
+      0
+     ],
+     "end": [
+      2000,
+      3000,
+      2500
+     ],
+     "profile": {
+      "shape": "RHS",
+      "d": 100,
+      "b": 100,
+      "t": 5
+     },
+     "roll": 0
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-arc",
+     "name": "Arc",
+     "category": "custom",
+     "kind": "arc",
+     "position": [
+      5000,
+      4000,
+      2000
+     ],
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "radius": 1500,
+     "startAngle": 0,
+     "endAngle": 180,
+     "profile": {
+      "shape": "CHS",
+      "d": 60,
+      "b": 60,
+      "t": 3
+     },
+     "segments": 12
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-box",
+     "name": "Block",
+     "category": "custom",
+     "kind": "box",
+     "position": [
+      8000,
+      6000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      30
+     ],
+     "size": [
+      1200,
+      800,
+      600
+     ]
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-cyl",
+     "name": "Cylinder",
+     "category": "custom",
+     "kind": "cylinder",
+     "position": [
+      11000,
+      9000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "radius": 400,
+     "height": 1800
+    },
+    {
+     "layerId": "ly-custom",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-prism",
+     "name": "Prism",
+     "category": "custom",
+     "kind": "prism",
+     "position": [
+      4000,
+      20000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      15
+     ],
+     "outline": [
+      [
+       0,
+       0
+      ],
+      [
+       1500,
+       0
+      ],
+      [
+       1500,
+       900
+      ],
+      [
+       700,
+       1400
+      ],
+      [
+       0,
+       900
+      ]
+     ],
+     "height": 300
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-stair",
+     "name": "Stair",
+     "category": "stair",
+     "kind": "stair",
+     "position": [
+      3000,
+      12000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "width": 1000,
+     "rise": 3000,
+     "going": 250,
+     "maxRiser": 180,
+     "handrails": true
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-plat",
+     "name": "Platform",
+     "category": "platform",
+     "kind": "platform",
+     "position": [
+      6000,
+      16000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      5000,
+      4000
+     ],
+     "height": 3000,
+     "deck": 8,
+     "handrailSides": [
+      "n",
+      "e"
+     ]
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-lad",
+     "name": "Ladder",
+     "category": "ladder",
+     "kind": "ladder",
+     "position": [
+      12000,
+      25000,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "height": 4000,
+     "width": 450,
+     "rungSpacing": 300
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-rail",
+     "name": "Handrail",
+     "category": "handrail",
+     "kind": "handrail",
+     "start": [
+      1000,
+      27000,
+      0
+     ],
+     "end": [
+      7000,
+      27000,
+      0
+     ],
+     "height": 1100,
+     "postSpacing": 1500
+    },
+    {
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "id": "g-walk",
+     "name": "Walkway",
+     "category": "walkway",
+     "kind": "walkway",
+     "start": [
+      1000,
+      28500,
+      2500
+     ],
+     "end": [
+      9000,
+      28500,
+      2500
+     ],
+     "width": 900,
+     "handrails": true
+    }
+   ],
+   "groups": [],
+   "annotations": [],
+   "layers": [
+    {
+     "id": "ly-structure",
+     "name": "Primary structure",
+     "colour": "#4b5563",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-secondary",
+     "name": "Secondary members",
+     "colour": "#6b7280",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-cladding",
+     "name": "Cladding",
+     "colour": "#9ca3af",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-openings",
+     "name": "Openings",
+     "colour": "#2563eb",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-foundations",
+     "name": "Foundations",
+     "colour": "#78716c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-components",
+     "name": "Components",
+     "colour": "#0f766e",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-custom",
+     "name": "Custom geometry",
+     "colour": "#b4541c",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-annotations",
+     "name": "Annotations",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    },
+    {
+     "id": "ly-dimensions",
+     "name": "Dimensions",
+     "colour": "#111827",
+     "visible": true,
+     "locked": false,
+     "system": true
+    }
+   ],
+   "views": {
+    "floorCut": 1200,
+    "sectionY": 3000,
+    "detail": {
+     "parent": "section",
+     "center": [
+      0,
+      3000
+     ],
+     "size": [
+      3200,
+      2400
+     ]
+    },
+    "autoDims": true
+   },
+   "sheets": [
+    {
+     "id": "sh-1-vp-myadkdgn-84",
+     "number": "S-01",
+     "title": "General arrangement",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "3",
+     "viewports": [
+      {
+       "id": "vp-myadkdgn-81",
+       "kind": "illustration",
+       "scale": 0,
+       "title": "Isometric view"
+      },
+      {
+       "id": "vp-myadkdgn-82",
+       "kind": "index",
+       "scale": 0,
+       "title": "Drawing index"
+      },
+      {
+       "id": "vp-myadkdgn-83",
+       "kind": "notes",
+       "scale": 0,
+       "title": "General notes"
+      }
+     ]
+    },
+    {
+     "id": "sh-2-vp-myadkdgn-87",
+     "number": "S-02",
+     "title": "Plans",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgn-85",
+       "kind": "view",
+       "view": "floor",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgn-86",
+       "kind": "view",
+       "view": "top",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-3-vp-myadkdgn-8c",
+     "number": "S-03",
+     "title": "Elevations",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "4",
+     "viewports": [
+      {
+       "id": "vp-myadkdgn-88",
+       "kind": "view",
+       "view": "front",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgn-89",
+       "kind": "view",
+       "view": "rear",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgn-8a",
+       "kind": "view",
+       "view": "left",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgn-8b",
+       "kind": "view",
+       "view": "right",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-4-vp-myadkdgn-8f",
+     "number": "S-04",
+     "title": "Section and detail",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "2h",
+     "viewports": [
+      {
+       "id": "vp-myadkdgn-8d",
+       "kind": "view",
+       "view": "section",
+       "scale": 0
+      },
+      {
+       "id": "vp-myadkdgn-8e",
+       "kind": "view",
+       "view": "detail",
+       "scale": 0
+      }
+     ]
+    },
+    {
+     "id": "sh-5-vp-myadkdgn-8h",
+     "number": "S-05",
+     "title": "Component schedule",
+     "size": "A3",
+     "orientation": "landscape",
+     "layout": "1",
+     "viewports": [
+      {
+       "id": "vp-myadkdgn-8g",
+       "kind": "schedule",
+       "scale": 0,
+       "title": "Component schedule"
+      }
+     ]
+    }
+   ],
+   "meta": {
+    "createdAt": "2026-11-02T06:30:00.000Z",
+    "updatedAt": "2026-11-02T06:30:00.000Z"
+   }
+  }
+ },
+ "templates": [
+  {
+   "id": "tpl-industrial-shed",
+   "name": "Industrial shed — portal frame",
+   "category": "industrial-shed",
+   "description": "Portal frame shed with gable roof, girts, bracing and full cladding. Reference size 30 × 15 × 8 m.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 15000,
+    "eaveHeight": 8000,
+    "bays": 5,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     12000,
+     90000
+    ],
+    "width": [
+     8000,
+     36000
+    ],
+    "eaveHeight": [
+     4000,
+     14000
+    ],
+    "bays": [
+     2,
+     15
+    ],
+    "pitch": [
+     5,
+     20
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-is-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 7500,
+     "width": 4000,
+     "height": 4500,
+     "sill": 0
+    }
+   ]
+  },
+  {
+   "id": "tpl-warehouse",
+   "name": "Warehouse — 60 × 30 m",
+   "category": "warehouse",
+   "description": "Wide-span warehouse with skylights and truck shutters.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 60000,
+    "width": 30000,
+    "eaveHeight": 10000,
+    "bays": 8,
+    "roof": {
+     "type": "gable",
+     "pitch": 6,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 600,
+      "b": 220,
+      "t": 10,
+      "tf": 16
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 550,
+      "b": 200,
+      "t": 9,
+      "tf": 14
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 4,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1500,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 700,
+     "width": 400,
+     "thickness": 25
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 2000,
+     "width": 2000,
+     "depth": 1000
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": true,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 6,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     30000,
+     150000
+    ],
+    "width": [
+     18000,
+     60000
+    ],
+    "eaveHeight": [
+     6000,
+     16000
+    ],
+    "bays": [
+     4,
+     20
+    ],
+    "pitch": [
+     3,
+     12
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-wh-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 9000,
+     "width": 5000,
+     "height": 6000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-wh-sh2",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 21000,
+     "width": 5000,
+     "height": 6000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-wh-d1",
+     "name": "Door",
+     "category": "door",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "door",
+     "wall": "left",
+     "offset": 11250,
+     "width": 1000,
+     "height": 2100,
+     "sill": 0
+    }
+   ]
+  },
+  {
+   "id": "tpl-factory",
+   "name": "Factory building with skylights",
+   "category": "factory",
+   "description": "Production hall with skylight strips, windows and a main shutter.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 48000,
+    "width": 24000,
+    "eaveHeight": 9000,
+    "bays": 8,
+    "roof": {
+     "type": "gable",
+     "pitch": 8,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 500,
+      "b": 200,
+      "t": 9,
+      "tf": 14
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 450,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 3,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": true,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     24000,
+     120000
+    ],
+    "width": [
+     12000,
+     45000
+    ],
+    "eaveHeight": [
+     5000,
+     14000
+    ],
+    "bays": [
+     4,
+     20
+    ],
+    "pitch": [
+     5,
+     15
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-f-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 9000,
+     "width": 5000,
+     "height": 5500,
+     "sill": 0
+    },
+    {
+     "id": "tpl-f-w1",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 9000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    },
+    {
+     "id": "tpl-f-w2",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 21000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    },
+    {
+     "id": "tpl-f-w3",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 33000,
+     "width": 1500,
+     "height": 1200,
+     "sill": 1200
+    }
+   ]
+  },
+  {
+   "id": "tpl-steel-structure",
+   "name": "Steel truss structure",
+   "category": "steel-structure",
+   "description": "Truss roof on columns for long spans with light members.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 36000,
+    "width": 18000,
+    "eaveHeight": 7000,
+    "bays": 6,
+    "roof": {
+     "type": "gable",
+     "pitch": 12,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "truss",
+     "column": {
+      "shape": "I",
+      "d": 400,
+      "b": 180,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 350,
+      "b": 160,
+      "t": 7,
+      "tf": 11
+     },
+     "trussDepth": 900,
+     "trussPanels": 10,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 2,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     18000,
+     90000
+    ],
+    "width": [
+     12000,
+     40000
+    ],
+    "eaveHeight": [
+     4000,
+     12000
+    ],
+    "bays": [
+     3,
+     15
+    ],
+    "pitch": [
+     8,
+     20
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono",
+    "curved"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "tpl-commercial-shed",
+   "name": "Commercial shed — mono-slope",
+   "category": "commercial-shed",
+   "description": "Mono-slope shed for showrooms and retail sheds.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 20000,
+    "width": 12000,
+    "eaveHeight": 5000,
+    "bays": 4,
+    "roof": {
+     "type": "mono",
+     "pitch": 5,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 2,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     8000,
+     40000
+    ],
+    "width": [
+     6000,
+     18000
+    ],
+    "eaveHeight": [
+     3000,
+     8000
+    ],
+    "bays": [
+     2,
+     8
+    ],
+    "pitch": [
+     3,
+     10
+    ]
+   },
+   "roofOptions": [
+    "mono",
+    "gable"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-cs-d1",
+     "name": "Entrance door",
+     "category": "door",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "door",
+     "wall": "front",
+     "offset": 3000,
+     "width": 2000,
+     "height": 2400,
+     "sill": 0
+    },
+    {
+     "id": "tpl-cs-w1",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 7500,
+     "width": 2000,
+     "height": 1500,
+     "sill": 1000
+    },
+    {
+     "id": "tpl-cs-w2",
+     "name": "Window",
+     "category": "window",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "window",
+     "wall": "left",
+     "offset": 12500,
+     "width": 2000,
+     "height": 1500,
+     "sill": 1000
+    }
+   ]
+  },
+  {
+   "id": "tpl-parking-shed",
+   "name": "Parking shed",
+   "category": "parking-shed",
+   "description": "Open-sided mono-slope parking canopy.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 25000,
+    "width": 6000,
+    "eaveHeight": 3000,
+    "bays": 5,
+    "roof": {
+     "type": "mono",
+     "pitch": 5,
+     "rise": 2500,
+     "overhang": 400,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "RHS",
+      "d": 200,
+      "b": 200,
+      "t": 8,
+      "tf": 12
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 0,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": false,
+     "ends": false
+    },
+    "bracing": {
+     "roof": true,
+     "walls": false,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 350,
+     "width": 350,
+     "thickness": 16
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1000,
+     "width": 1000,
+     "depth": 800
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "none",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     6000,
+     60000
+    ],
+    "width": [
+     4500,
+     12000
+    ],
+    "eaveHeight": [
+     2400,
+     4500
+    ],
+    "bays": [
+     1,
+     15
+    ],
+    "pitch": [
+     3,
+     10
+    ]
+   },
+   "roofOptions": [
+    "mono",
+    "gable"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "tpl-agricultural-shed",
+   "name": "Agricultural shed — curved roof",
+   "category": "agricultural-shed",
+   "description": "Curved roof shed with low walls for farm storage.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 30000,
+    "width": 12000,
+    "eaveHeight": 5000,
+    "bays": 6,
+    "roof": {
+     "type": "curved",
+     "pitch": 10,
+     "rise": 2000,
+     "overhang": 500,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "partial",
+     "wallHeight": 1500,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     12000,
+     60000
+    ],
+    "width": [
+     8000,
+     24000
+    ],
+    "eaveHeight": [
+     3000,
+     8000
+    ],
+    "bays": [
+     3,
+     15
+    ],
+    "pitch": [
+     0,
+     0
+    ]
+   },
+   "roofOptions": [
+    "curved",
+    "gable"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    }
+   ],
+   "elements": []
+  },
+  {
+   "id": "tpl-workshop",
+   "name": "Workshop with mezzanine",
+   "category": "workshop",
+   "description": "Compact workshop with a steel mezzanine and stair.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 18000,
+    "width": 12000,
+    "eaveHeight": 6000,
+    "bays": 3,
+    "roof": {
+     "type": "gable",
+     "pitch": 15,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 350,
+      "b": 170,
+      "t": 8,
+      "tf": 11
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     9000,
+     36000
+    ],
+    "width": [
+     8000,
+     20000
+    ],
+    "eaveHeight": [
+     4500,
+     9000
+    ],
+    "bays": [
+     2,
+     8
+    ],
+    "pitch": [
+     8,
+     20
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-ws-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 3000,
+     "width": 3500,
+     "height": 4000,
+     "sill": 0
+    },
+    {
+     "id": "tpl-ws-pl",
+     "name": "Mezzanine platform",
+     "category": "platform",
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "presetId": "cp-platform",
+     "materialId": "mat-checker",
+     "kind": "platform",
+     "position": [
+      9000,
+      14500,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      5000,
+      4000
+     ],
+     "height": 3000,
+     "deck": 8,
+     "handrailSides": [
+      "n",
+      "e",
+      "w"
+     ]
+    },
+    {
+     "id": "tpl-ws-st",
+     "name": "Mezzanine stair",
+     "category": "stair",
+     "layerId": "ly-components",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "presetId": "cp-stair",
+     "kind": "stair",
+     "position": [
+      7200,
+      8500,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      90
+     ],
+     "width": 1000,
+     "rise": 3000,
+     "going": 250,
+     "maxRiser": 180,
+     "handrails": true
+    }
+   ]
+  },
+  {
+   "id": "tpl-storage",
+   "name": "Storage structure",
+   "category": "storage",
+   "description": "Closed storage shed with a single shutter.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 24000,
+    "width": 10000,
+    "eaveHeight": 5000,
+    "bays": 4,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 300,
+      "b": 150,
+      "t": 7,
+      "tf": 10
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 1,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": true,
+     "ends": true
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": true,
+     "walls": "full",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": true,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     9000,
+     48000
+    ],
+    "width": [
+     6000,
+     18000
+    ],
+    "eaveHeight": [
+     3000,
+     8000
+    ],
+    "bays": [
+     2,
+     10
+    ],
+    "pitch": [
+     5,
+     18
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [
+    {
+     "id": "cfg-closed",
+     "name": "Closed",
+     "description": "Full height wall cladding on all sides.",
+     "patch": {
+      "cladding": {
+       "walls": "full"
+      },
+      "girts": {
+       "sides": true,
+       "ends": true
+      }
+     }
+    },
+    {
+     "id": "cfg-open",
+     "name": "Open sided",
+     "description": "Roof only, no wall cladding or girts.",
+     "patch": {
+      "cladding": {
+       "walls": "none"
+      },
+      "girts": {
+       "sides": false,
+       "ends": false
+      },
+      "bracing": {
+       "walls": true
+      }
+     }
+    },
+    {
+     "id": "cfg-partial",
+     "name": "Partial walls",
+     "description": "Wall cladding up to 3 m.",
+     "patch": {
+      "cladding": {
+       "walls": "partial",
+       "wallHeight": 3000
+      }
+     }
+    }
+   ],
+   "elements": [
+    {
+     "id": "tpl-st-sh1",
+     "name": "Rolling shutter",
+     "category": "shutter",
+     "layerId": "ly-openings",
+     "visible": true,
+     "locked": false,
+     "metadata": {},
+     "kind": "opening",
+     "type": "shutter",
+     "wall": "front",
+     "offset": 2500,
+     "width": 3500,
+     "height": 4000,
+     "sill": 0
+    }
+   ]
+  },
+  {
+   "id": "tpl-custom",
+   "name": "Custom structure — blank frame",
+   "category": "custom",
+   "description": "Bare two-bay frame to start a custom design.",
+   "status": "published",
+   "version": 1,
+   "authorId": "u-vikram",
+   "createdAt": "2026-11-02T06:30:00.000Z",
+   "updatedAt": "2026-11-02T06:30:00.000Z",
+   "publishedAt": "2026-11-02T06:30:00.000Z",
+   "params": {
+    "kind": "shed",
+    "length": 12000,
+    "width": 8000,
+    "eaveHeight": 4500,
+    "bays": 2,
+    "roof": {
+     "type": "gable",
+     "pitch": 10,
+     "rise": 2500,
+     "overhang": 600,
+     "segments": 12
+    },
+    "frame": {
+     "system": "portal",
+     "column": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "rafter": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     },
+     "trussDepth": 900,
+     "trussPanels": 8,
+     "chord": {
+      "shape": "C",
+      "d": 150,
+      "b": 75,
+      "t": 5.7,
+      "tf": 9
+     },
+     "web": {
+      "shape": "L",
+      "d": 65,
+      "b": 65,
+      "t": 6
+     }
+    },
+    "endWalls": {
+     "posts": 0,
+     "post": {
+      "shape": "I",
+      "d": 250,
+      "b": 125,
+      "t": 6,
+      "tf": 9
+     }
+    },
+    "purlins": {
+     "spacing": 1400,
+     "profile": {
+      "shape": "C",
+      "d": 200,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     }
+    },
+    "girts": {
+     "spacing": 1600,
+     "profile": {
+      "shape": "C",
+      "d": 150,
+      "b": 65,
+      "t": 2,
+      "lip": 20
+     },
+     "sides": false,
+     "ends": false
+    },
+    "bracing": {
+     "roof": true,
+     "walls": true,
+     "pattern": "end-bays",
+     "profile": {
+      "shape": "ROD",
+      "d": 20,
+      "b": 20,
+      "t": 20
+     }
+    },
+    "basePlate": {
+     "length": 500,
+     "width": 300,
+     "thickness": 20
+    },
+    "anchorBolts": {
+     "enabled": true,
+     "diameter": 24,
+     "length": 600
+    },
+    "foundations": {
+     "enabled": true,
+     "length": 1500,
+     "width": 1500,
+     "depth": 900
+    },
+    "cladding": {
+     "roof": false,
+     "walls": "none",
+     "wallHeight": 3000,
+     "profileDepth": 28
+    },
+    "skylights": {
+     "enabled": false,
+     "everyNthBay": 2,
+     "width": 1100
+    },
+    "gutters": {
+     "enabled": false,
+     "downpipesPerSide": 3,
+     "width": 300,
+     "depth": 200
+    },
+    "materials": {
+     "steel": "mat-ms-primer",
+     "secondary": "mat-galv",
+     "roof": "mat-roof-cc",
+     "wall": "mat-wall-cc",
+     "skylight": "mat-polycarbonate",
+     "concrete": "mat-concrete",
+     "bolts": "mat-galv"
+    }
+   },
+   "ranges": {
+    "length": [
+     3000,
+     120000
+    ],
+    "width": [
+     3000,
+     60000
+    ],
+    "eaveHeight": [
+     2400,
+     20000
+    ],
+    "bays": [
+     1,
+     40
+    ],
+    "pitch": [
+     0,
+     45
+    ]
+   },
+   "roofOptions": [
+    "gable",
+    "mono",
+    "curved",
+    "flat"
+   ],
+   "presets": {
+    "column": "cp-col-400",
+    "rafter": "cp-raf-350",
+    "purlin": "cp-pur-200",
+    "girt": "cp-girt-150",
+    "bracing": "cp-brace-rod"
+   },
+   "configurations": [],
+   "elements": []
+  }
+ ]
+}

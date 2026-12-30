@@ -6,7 +6,8 @@
 export type V2 = [number, number]
 export type V3 = [number, number, number]
 
-export const SCHEMA_VERSION = 1
+/** 2 added parametric assembly elements (template library). Version 1 files load unchanged. */
+export const SCHEMA_VERSION = 2
 
 /* ------------------------------------------------------------------ Views */
 export const VIEW_KEYS = ['floor', 'top', 'front', 'rear', 'left', 'right', 'section', 'detail'] as const
@@ -37,6 +38,7 @@ export const PART_CATEGORIES = [
   'roof-sheet', 'skylight', 'gutter', 'downpipe', 'wall-panel',
   'door', 'shutter', 'window', 'vent', 'louver', 'partition',
   'stair', 'platform', 'handrail', 'ladder', 'walkway', 'custom',
+  'plate', 'shell', 'infill', 'accessory',
 ] as const
 export type PartCategory = (typeof PART_CATEGORIES)[number]
 
@@ -69,10 +71,22 @@ export interface StructureParams {
   skylights: { enabled: boolean; everyNthBay: number; width: number }
   gutters: { enabled: boolean; downpipesPerSide: number; width: number; depth: number }
   materials: { steel: string; secondary: string; roof: string; wall: string; skylight: string; concrete: string; bolts: string; finish?: string }
+  /** Equal spans across the width (default 1). Gable and flat roofs only. */
+  spans?: number
+  /** Crane runway on brackets along both side walls (geometry only; the crane is not modelled). */
+  crane?: CraneParams
+}
+export interface CraneParams {
+  enabled: boolean
+  /** Top of runway girder above floor. */
+  railLevel: number
+  girder: Profile
+  /** Girder centreline inside the column centreline. */
+  offset: number
 }
 
 /* --------------------------------------------------------------- Elements */
-export const ELEMENT_KINDS = ['member', 'arc', 'box', 'cylinder', 'prism', 'opening', 'stair', 'platform', 'ladder', 'handrail', 'walkway'] as const
+export const ELEMENT_KINDS = ['member', 'arc', 'box', 'cylinder', 'prism', 'opening', 'stair', 'platform', 'ladder', 'handrail', 'walkway', 'assembly', 'loft'] as const
 export type ElementKind = (typeof ELEMENT_KINDS)[number]
 export type OpeningType = 'door' | 'shutter' | 'window' | 'vent' | 'louver'
 
@@ -110,9 +124,29 @@ export interface LadderElement extends ElementBase { kind: 'ladder'; position: V
 export interface HandrailElement extends ElementBase { kind: 'handrail'; start: V3; end: V3; height: number; postSpacing: number }
 export interface WalkwayElement extends ElementBase { kind: 'walkway'; start: V3; end: V3; width: number; handrails: boolean }
 
+/** Ruled solid or shell between two polygons (cones, hoppers, tank shells), usually from an exploded assembly. */
+export interface LoftElement extends ElementBase { kind: 'loft'; position: V3; rotation: V3; bottom: V2[]; top: V2[]; height: number; wall?: number; open?: boolean }
+
+export type ParamValue = number | string | boolean
+export type FamilyParams = Record<string, ParamValue | Profile>
+/**
+ * Instance of a parametric family (stair, rack, tank…). The family generator turns the parameters
+ * into parts in local coordinates; position and rotation place them. With a host it follows a shed
+ * wall: local X runs along the wall, local Y points out of the building.
+ */
+export interface AssemblyElement extends ElementBase {
+  kind: 'assembly'
+  family: string
+  familyVersion: number
+  position: V3
+  rotation: V3
+  params: FamilyParams
+  host?: { wall: WallSide; offset: number; elevation: number }
+}
+
 export type Element =
   | MemberElement | ArcElement | BoxElement | CylinderElement | PrismElement | OpeningElement
-  | StairElement | PlatformElement | LadderElement | HandrailElement | WalkwayElement
+  | StairElement | PlatformElement | LadderElement | HandrailElement | WalkwayElement | AssemblyElement | LoftElement
 
 /* ------------------------------------------------------------ Annotations */
 /** A point in view coordinates, optionally tied to model geometry (associative). */
@@ -218,6 +252,12 @@ export type PartShape =
   | { type: 'box'; center: V3; size: V3; rotation: V3 }
   | { type: 'cylinder'; start: V3; end: V3; radius: number }
   | { type: 'prism'; origin: V3; rotation: V3; outline: V2[]; height: number }
+  /**
+   * Ruled solid between two parallel polygons with the same vertex count (local XY at z = 0 and
+   * z = height): cones, frustums, pyramids, hoppers. With wall > 0 it is a shell of that thickness;
+   * open leaves the end faces out.
+   */
+  | { type: 'loft'; origin: V3; rotation: V3; bottom: V2[]; top: V2[]; height: number; wall?: number; open?: boolean }
 
 export interface Part {
   id: string
@@ -266,10 +306,26 @@ export interface Issue {
   hint?: string
 }
 
+/** Dimension hint from a family, in model coordinates. Values are measured when drawn. */
+export interface DimHint {
+  a: V3
+  b: V3
+  side: 1 | -1
+  level: number
+}
+export interface AssemblyInfo {
+  family: string
+  metrics: Record<string, number>
+  dims: DimHint[]
+  attached: boolean
+}
+
 export interface Generated {
   parts: Part[]
   grids: { x: GridLine[]; y: GridLine[] }
   key: KeyValues | null
   bounds: { min: V3; max: V3 }
   issues: Issue[]
+  /** Per assembly element: metrics and dimension hints measured from its geometry. */
+  assemblies?: Record<string, AssemblyInfo>
 }

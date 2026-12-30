@@ -4,6 +4,8 @@ Engineering Design Studio inside the existing Quality Fabrications admin (`/admi
 This document records what the repository provides, the decisions taken, and how each
 requirement maps to code. It was the working plan for the five phases and now records what was built and how it was verified.
 
+The parametric template library (124 templates, 20 families) is described in [template-library-plan.md](template-library-plan.md); its support report is [template-support.md](template-support.md).
+
 ## 1. What the repository provides (survey)
 
 | Area | Finding | Consequence for the Studio |
@@ -119,14 +121,14 @@ Each phase is ticked only for behaviour that was exercised by a test or a browse
 | 16 | Access protects documents | Release gate and download rules, E2E *Released deliverable…*, *Read-only viewer…*; unit *blocks unwatermarked deliverables until paid…*. Client-side only (section 5) |
 | 17 | Desktop, tablet, mobile | `npm run qa` at 320–1920 px including the Studio routes; screenshot sweep at 390, 820, 1440 and 1600 px |
 | 18–19 | No placeholders, clear errors | Unsupported features are stated, not shown as dead buttons; store errors surface as toasts; imports and typed values are validated with messages |
-| 20 | Tests | 42 unit tests (geometry, persistence, permissions, commerce, documents, performance) and 16 browser checks |
+| 20 | Tests | 304 unit tests (geometry, persistence, permissions, commerce, documents, performance, template families and catalogue, store migration, revisions' geometry check) and 24 browser checks |
 
 ## 8. How it was verified
 
 ```bash
-npm test                              # Vitest: 42 tests
+npm test                              # Vitest: 304 tests
 npm run build                         # tsc -b + vite build
-node scripts/studio-flows.mjs         # 16 browser checks across designer, reviewer, sales, viewer, no-access and admin
+node scripts/studio-flows.mjs         # 24 browser checks across designer, reviewer, sales, viewer, no-access, admin and the template library
 npm run qa:flows                      # the original 10 admin and site flows
 npm run qa                            # responsive sweep incl. Studio routes: overflow, console errors, broken images
 ```

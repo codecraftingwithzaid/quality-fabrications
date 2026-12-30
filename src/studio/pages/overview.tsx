@@ -13,6 +13,7 @@ import { formatINRCompact, sum } from '@/lib/utils'
 import { useBusiness } from '@/store/business-store'
 import { ProjectStatusBadge, StudioGate } from '../components/ui'
 import { useCommercialIndex, useEffectiveStatuses, useStudioAccess } from '../hooks'
+import { useTemplateLibrary } from '../library'
 import { useStudio } from '../store/studio-store'
 
 export default function StudioOverviewPage() {
@@ -30,7 +31,7 @@ function Overview() {
   const revisions = useStudio((s) => s.revisions)
   const deliverables = useStudio((s) => s.deliverables)
   const activity = useStudio((s) => s.activity)
-  const templates = useStudio((s) => s.templates)
+  const templates = useTemplateLibrary().all
   const payments = useBusiness((s) => s.payments)
   const statuses = useEffectiveStatuses()
   const index = useCommercialIndex()

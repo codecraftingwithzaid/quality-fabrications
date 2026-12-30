@@ -1,6 +1,7 @@
 import { z } from 'zod'
-import { DEFAULT_LAYERS } from './generate'
+import { DEFAULT_LAYERS } from './constants'
 import { defaultSheets } from './defaults'
+import { sha256, stableStringify } from './stable'
 import { SCHEMA_VERSION, type DesignModel } from './types'
 
 const n = z.number().refine(Number.isFinite, 'Expected a finite number')
@@ -21,6 +22,16 @@ const element = z.discriminatedUnion('kind', [
   z.looseObject({ ...elBase, ...placed, kind: z.literal('ladder'), height: n, width: n, rungSpacing: n }),
   z.looseObject({ ...elBase, kind: z.literal('handrail'), start: v3, end: v3, height: n, postSpacing: n }),
   z.looseObject({ ...elBase, kind: z.literal('walkway'), start: v3, end: v3, width: n, handrails: z.boolean() }),
+  z.looseObject({ ...elBase, ...placed, kind: z.literal('loft'), bottom: z.array(v2), top: z.array(v2), height: n, wall: n.optional(), open: z.boolean().optional() }),
+  z.looseObject({
+    ...elBase,
+    ...placed,
+    kind: z.literal('assembly'),
+    family: z.string().min(1).max(60),
+    familyVersion: z.number().int().min(1),
+    params: z.record(z.string().max(60), z.union([n, z.string().max(200), z.boolean(), profile])),
+    host: z.looseObject({ wall: z.enum(['front', 'rear', 'left', 'right']), offset: n, elevation: n }).optional(),
+  }),
 ])
 const structure = z.looseObject({
   kind: z.literal('shed'),
@@ -41,6 +52,8 @@ const structure = z.looseObject({
   skylights: z.looseObject({ enabled: z.boolean(), everyNthBay: n, width: n }),
   gutters: z.looseObject({ enabled: z.boolean(), downpipesPerSide: n, width: n, depth: n }),
   materials: z.looseObject({ steel: z.string(), secondary: z.string(), roof: z.string(), wall: z.string(), skylight: z.string(), concrete: z.string(), bolts: z.string(), finish: z.string().optional() }),
+  spans: n.optional(),
+  crane: z.looseObject({ enabled: z.boolean(), railLevel: n, girder: profile, offset: n }).optional(),
 })
 const anchor = z.looseObject({ pt: v2, ref: z.looseObject({ id: z.string(), handle: z.string() }).optional() })
 const annBase = { id: z.string(), view: z.enum(['floor', 'top', 'front', 'rear', 'left', 'right', 'section', 'detail']), layerId: z.string(), visible: z.boolean(), locked: z.boolean() }
@@ -112,18 +125,7 @@ export function normalizeModel(m: Partial<DesignModel>): DesignModel {
   }
 }
 
-/** JSON with sorted keys, so equal models always hash the same. */
-export function stableStringify(value: unknown): string {
-  if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null'
-  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`
-  const keys = Object.keys(value as Record<string, unknown>).filter((k) => (value as Record<string, unknown>)[k] !== undefined).sort()
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify((value as Record<string, unknown>)[k])}`).join(',')}}`
-}
-
-export async function sha256(text: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
+export { sha256, stableStringify } from './stable'
 export const modelHash = (m: DesignModel) => sha256(stableStringify(m))
 
 /** Native export wrapper. */

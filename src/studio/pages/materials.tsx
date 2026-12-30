@@ -19,8 +19,7 @@ import { useStudio } from '../store/studio-store'
 import { FINISHES, MATERIAL_CATEGORIES, PRICE_UNITS, TEXTURES, type MaterialCategory, type PriceUnit, type StudioMaterial } from '../types'
 
 export const MATERIAL_CATEGORY_LABEL: Record<MaterialCategory, string> = {
-  'mild-steel': 'Mild steel', 'stainless-steel': 'Stainless steel', 'galvanised-steel': 'Galvanised steel', aluminium: 'Aluminium', 'roofing-sheet': 'Roofing sheets', 'wall-panel': 'Wall panels', glass: 'Glass', concrete: 'Concrete', coating: 'Paint & protective coatings',
-}
+  'mild-steel': 'Mild steel', 'stainless-steel': 'Stainless steel', 'galvanised-steel': 'Galvanised steel', aluminium: 'Aluminium', 'roofing-sheet': 'Roofing sheets', 'wall-panel': 'Wall panels', glass: 'Glass', concrete: 'Concrete', coating: 'Paint & protective coatings', other: 'Other materials' }
 const UNIT_LABEL: Record<PriceUnit, string> = { kg: 'per kg', m: 'per metre', m2: 'per m²', m3: 'per m³', nos: 'per piece' }
 
 export default function MaterialsPage() {

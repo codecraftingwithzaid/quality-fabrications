@@ -1,10 +1,9 @@
 import type { CompanyProfile } from '@/data/types'
 import { isoDaysAgo, dateKeyDaysFromToday } from '@/lib/dates'
-import { deepMerge, defaultStructure } from '../model/defaults'
-import { generate, LAYER, MAT } from '../model/generate'
-import { issueCounts } from '../model/validate'
-import type { Element, OpeningElement, Profile, StructureParams } from '../model/types'
-import type { ComponentPreset, DeepPartial, DrawingPackage, DrawingProject, DrawingTemplate, ProjectSummary, StudioMaterial, StudioSettings, TemplateRanges } from '../types'
+import { legacySeedTemplates, type LegacyTemplate } from '../catalogue/legacy-seeds'
+import { MAT } from '../model/constants'
+import type { Profile, StructureParams } from '../model/types'
+import { LEGACY_CATEGORY_MAP, type ComponentPreset, type DrawingPackage, type DrawingProject, type StudioMaterial, type StudioSettings } from '../types'
 
 const T0 = '2026-11-02T06:30:00.000Z'
 
@@ -34,6 +33,12 @@ export function seedMaterials(): StudioMaterial[] {
     mat('mat-wall-sandwich', 'Insulated sandwich panel', 'wall-panel', 'Insulated panel. Enter the supplier density and thickness before using weights.', {}, { colour: '#e8eaec', finish: 'matte', roughness: 0.7, metalness: 0.1 }),
     mat(MAT.glass, 'Clear float glass', 'glass', 'Clear glass for windows.', { density: 2500, thickness: 6 }, { colour: '#a9c8d8', finish: 'translucent', roughness: 0.05, metalness: 0, opacity: 0.3 }),
     mat(MAT.concrete, 'Concrete (plain)', 'concrete', 'Conceptual foundations and plinths. No grade is implied.', { density: 2400 }, { colour: '#a8a6a1', finish: 'matte', texture: 'concrete', roughness: 0.9, metalness: 0 }),
+    mat(MAT.grating, 'Steel grating — galvanised', 'galvanised-steel', 'Open grating for decks, treads and walkways. Shown as a panel; bars are not modelled. Weights use the solid panel, so enter an equivalent density if you need them.', {}, { colour: '#9da3aa', finish: 'galvanised', texture: 'checker', roughness: 0.45, metalness: 0.75, opacity: 0.85 }),
+    mat(MAT.mesh, 'Welded mesh panel', 'galvanised-steel', 'Mesh infill shown as a translucent panel; wires are not modelled.', {}, { colour: '#a4aab1', finish: 'galvanised', roughness: 0.5, metalness: 0.7, opacity: 0.45 }),
+    mat(MAT.perforated, 'Perforated sheet', 'mild-steel', 'Perforated infill sheet, shown as a panel.', {}, { colour: '#7d838b', finish: 'painted', roughness: 0.5, metalness: 0.4, opacity: 0.7 }),
+    mat(MAT.solar, 'PV module (glass face)', 'glass', 'Photovoltaic module shown by its outline only. No electrical data.', {}, { colour: '#1f3550', finish: 'gloss', roughness: 0.15, metalness: 0.3 }),
+    mat(MAT.timber, 'Timber (hardwood)', 'other', 'Timber tops and seats. Enter a density from the supplier to include weights.', {}, { colour: '#a0703f', finish: 'satin', roughness: 0.7, metalness: 0 }),
+    mat(MAT.rubber, 'Rubber / polyurethane', 'other', 'Castor wheels and pads (appearance only).', {}, { colour: '#2b2d31', finish: 'matte', roughness: 0.9, metalness: 0 }),
     mat('mat-coat-epoxy', 'Epoxy primer + PU finish', 'coating', 'Protective paint system (appearance only).', {}, { colour: '#5d636b', finish: 'gloss', roughness: 0.25, metalness: 0.2 }),
     mat('mat-coat-hdg', 'Hot-dip galvanising', 'coating', 'Galvanised appearance for steel members.', {}, { colour: '#aeb4bb', finish: 'galvanised', texture: 'spangle', roughness: 0.35, metalness: 0.85 }),
   ]
@@ -93,53 +98,6 @@ export function seedComponents(): ComponentPreset[] {
   ]
 }
 
-/* -------------------------------------------------------------- Templates */
-const opening = (id: string, type: OpeningElement['type'], wall: OpeningElement['wall'], offset: number, width: number, height: number, sill = 0, name?: string): OpeningElement => ({
-  id, name: name ?? `${type === 'shutter' ? 'Rolling shutter' : type === 'door' ? 'Door' : type === 'window' ? 'Window' : type === 'louver' ? 'Louver' : 'Vent'}`, category: type, layerId: LAYER.openings, visible: true, locked: false, metadata: {}, kind: 'opening', type, wall, offset, width, height, sill,
-})
-const ranges = (length: [number, number], width: [number, number], eaveHeight: [number, number], bays: [number, number], pitch: [number, number]): TemplateRanges => ({ length, width, eaveHeight, bays, pitch })
-const CLOSED = { id: 'cfg-closed', name: 'Closed', description: 'Full height wall cladding on all sides.', patch: { cladding: { walls: 'full' as const }, girts: { sides: true, ends: true } } }
-const OPEN = { id: 'cfg-open', name: 'Open sided', description: 'Roof only, no wall cladding or girts.', patch: { cladding: { walls: 'none' as const }, girts: { sides: false, ends: false }, bracing: { walls: true } } }
-const PARTIAL = { id: 'cfg-partial', name: 'Partial walls', description: 'Wall cladding up to 3 m.', patch: { cladding: { walls: 'partial' as const, wallHeight: 3000 } } }
-
-const tpl = (id: string, name: string, category: DrawingTemplate['category'], description: string, patch: DeepPartial<StructureParams>, r: TemplateRanges, elements: Element[] = [], extra: Partial<DrawingTemplate> = {}): DrawingTemplate => ({
-  id,
-  name,
-  category,
-  description,
-  status: 'published',
-  version: 1,
-  authorId: 'u-vikram',
-  createdAt: T0,
-  updatedAt: T0,
-  publishedAt: T0,
-  params: deepMerge(defaultStructure(), patch),
-  ranges: r,
-  roofOptions: ['gable', 'mono'],
-  presets: { column: 'cp-col-400', rafter: 'cp-raf-350', purlin: 'cp-pur-200', girt: 'cp-girt-150', bracing: 'cp-brace-rod' },
-  configurations: [CLOSED, OPEN, PARTIAL],
-  elements,
-  ...extra,
-})
-export function seedTemplates(): DrawingTemplate[] {
-  return [
-    tpl('tpl-industrial-shed', 'Industrial shed — portal frame', 'industrial-shed', 'Portal frame shed with gable roof, girts, bracing and full cladding. Reference size 30 × 15 × 8 m.', {}, ranges([12000, 90000], [8000, 36000], [4000, 14000], [2, 15], [5, 20]), [opening('tpl-is-sh1', 'shutter', 'front', 7500, 4000, 4500)]),
-    tpl('tpl-warehouse', 'Warehouse — 60 × 30 m', 'warehouse', 'Wide-span warehouse with skylights and truck shutters.', { length: 60000, width: 30000, eaveHeight: 10000, bays: 8, roof: { pitch: 6 }, frame: { column: I(600, 220, 10, 16), rafter: I(550, 200, 9, 14) }, endWalls: { posts: 4 }, purlins: { spacing: 1500 }, skylights: { enabled: true }, gutters: { downpipesPerSide: 6 }, basePlate: { length: 700, width: 400, thickness: 25 }, foundations: { length: 2000, width: 2000, depth: 1000 } }, ranges([30000, 150000], [18000, 60000], [6000, 16000], [4, 20], [3, 12]), [opening('tpl-wh-sh1', 'shutter', 'front', 9000, 5000, 6000), opening('tpl-wh-sh2', 'shutter', 'front', 21000, 5000, 6000), opening('tpl-wh-d1', 'door', 'left', 11250, 1000, 2100)]),
-    tpl('tpl-factory', 'Factory building with skylights', 'factory', 'Production hall with skylight strips, windows and a main shutter.', { length: 48000, width: 24000, eaveHeight: 9000, bays: 8, roof: { pitch: 8 }, frame: { column: I(500, 200, 9, 14), rafter: I(450, 180, 8, 12) }, endWalls: { posts: 3 }, skylights: { enabled: true, everyNthBay: 2 } }, ranges([24000, 120000], [12000, 45000], [5000, 14000], [4, 20], [5, 15]), [opening('tpl-f-sh1', 'shutter', 'front', 9000, 5000, 5500), opening('tpl-f-w1', 'window', 'left', 9000, 1500, 1200, 1200), opening('tpl-f-w2', 'window', 'left', 21000, 1500, 1200, 1200), opening('tpl-f-w3', 'window', 'left', 33000, 1500, 1200, 1200)]),
-    tpl('tpl-steel-structure', 'Steel truss structure', 'steel-structure', 'Truss roof on columns for long spans with light members.', { length: 36000, width: 18000, eaveHeight: 7000, bays: 6, roof: { pitch: 12 }, frame: { system: 'truss', trussDepth: 900, trussPanels: 10 }, endWalls: { posts: 2 } }, ranges([18000, 90000], [12000, 40000], [4000, 12000], [3, 15], [8, 20]), [], { roofOptions: ['gable', 'mono', 'curved'] }),
-    tpl('tpl-commercial-shed', 'Commercial shed — mono-slope', 'commercial-shed', 'Mono-slope shed for showrooms and retail sheds.', { length: 20000, width: 12000, eaveHeight: 5000, bays: 4, roof: { type: 'mono', pitch: 5 }, endWalls: { posts: 1 }, frame: { column: I(300, 150, 7, 10), rafter: I(300, 150, 7, 10) }, gutters: { downpipesPerSide: 2 } }, ranges([8000, 40000], [6000, 18000], [3000, 8000], [2, 8], [3, 10]), [opening('tpl-cs-d1', 'door', 'front', 3000, 2000, 2400, 0, 'Entrance door'), opening('tpl-cs-w1', 'window', 'left', 7500, 2000, 1500, 1000), opening('tpl-cs-w2', 'window', 'left', 12500, 2000, 1500, 1000)], { roofOptions: ['mono', 'gable'] }),
-    tpl('tpl-parking-shed', 'Parking shed', 'parking-shed', 'Open-sided mono-slope parking canopy.', { length: 25000, width: 6000, eaveHeight: 3000, bays: 5, roof: { type: 'mono', pitch: 5, overhang: 400 }, endWalls: { posts: 0 }, frame: { column: { shape: 'RHS', d: 200, b: 200, t: 8 }, rafter: I(250, 125, 6, 9) }, cladding: { walls: 'none' }, girts: { sides: false, ends: false }, bracing: { walls: false }, basePlate: { length: 350, width: 350, thickness: 16 }, foundations: { length: 1000, width: 1000, depth: 800 }, gutters: { downpipesPerSide: 3 } }, ranges([6000, 60000], [4500, 12000], [2400, 4500], [1, 15], [3, 10]), [], { roofOptions: ['mono', 'gable'], configurations: [OPEN] }),
-    tpl('tpl-agricultural-shed', 'Agricultural shed — curved roof', 'agricultural-shed', 'Curved roof shed with low walls for farm storage.', { length: 30000, width: 12000, eaveHeight: 5000, bays: 6, roof: { type: 'curved', rise: 2000, overhang: 500 }, cladding: { walls: 'partial', wallHeight: 1500 }, endWalls: { posts: 1 }, frame: { column: I(300, 150, 7, 10), rafter: I(300, 150, 7, 10) } }, ranges([12000, 60000], [8000, 24000], [3000, 8000], [3, 15], [0, 0]), [], { roofOptions: ['curved', 'gable'], configurations: [PARTIAL, OPEN, CLOSED] }),
-    tpl('tpl-workshop', 'Workshop with mezzanine', 'workshop', 'Compact workshop with a steel mezzanine and stair.', { length: 18000, width: 12000, eaveHeight: 6000, bays: 3, roof: { pitch: 15 }, endWalls: { posts: 1 }, frame: { column: I(350, 170, 8, 11), rafter: I(300, 150, 7, 10) } }, ranges([9000, 36000], [8000, 20000], [4500, 9000], [2, 8], [8, 20]), [
-      opening('tpl-ws-sh1', 'shutter', 'front', 3000, 3500, 4000),
-      { id: 'tpl-ws-pl', name: 'Mezzanine platform', category: 'platform', layerId: LAYER.components, visible: true, locked: false, metadata: {}, presetId: 'cp-platform', materialId: 'mat-checker', kind: 'platform', position: [9000, 14500, 0], rotation: [0, 0, 0], size: [5000, 4000], height: 3000, deck: 8, handrailSides: ['n', 'e', 'w'] },
-      { id: 'tpl-ws-st', name: 'Mezzanine stair', category: 'stair', layerId: LAYER.components, visible: true, locked: false, metadata: {}, presetId: 'cp-stair', kind: 'stair', position: [7200, 8500, 0], rotation: [0, 0, 90], width: 1000, rise: 3000, going: 250, maxRiser: 180, handrails: true },
-    ]),
-    tpl('tpl-storage', 'Storage structure', 'storage', 'Closed storage shed with a single shutter.', { length: 24000, width: 10000, eaveHeight: 5000, bays: 4, roof: { pitch: 10 }, endWalls: { posts: 1 }, frame: { column: I(300, 150, 7, 10), rafter: I(300, 150, 7, 10) } }, ranges([9000, 48000], [6000, 18000], [3000, 8000], [2, 10], [5, 18]), [opening('tpl-st-sh1', 'shutter', 'front', 2500, 3500, 4000)]),
-    tpl('tpl-custom', 'Custom structure — blank frame', 'custom', 'Bare two-bay frame to start a custom design.', { length: 12000, width: 8000, eaveHeight: 4500, bays: 2, endWalls: { posts: 0 }, frame: { column: I(250, 125, 6, 9), rafter: I(250, 125, 6, 9) }, cladding: { roof: false, walls: 'none' }, girts: { sides: false, ends: false }, gutters: { enabled: false } }, ranges([3000, 120000], [3000, 60000], [2400, 20000], [1, 40], [0, 45]), [], { roofOptions: ['gable', 'mono', 'curved', 'flat'], configurations: [] }),
-  ]
-}
-
 /* --------------------------------------------------------------- Packages */
 export function seedPackages(): DrawingPackage[] {
   const base = { sheetSize: 'A3' as const, status: 'active' as const }
@@ -179,20 +137,13 @@ export function seedSettings(company: Pick<CompanyProfile, 'name' | 'quotationPr
   }
 }
 
-export function summarize(model: Parameters<typeof generate>[0]): ProjectSummary {
-  const g = generate(model)
-  const s = model.structure
-  const counts = issueCounts(g.issues)
-  return { length: s?.length ?? 0, width: s?.width ?? 0, height: g.key?.ridge ?? 0, roof: s?.roof.type ?? 'none', bays: s?.bays ?? 0, parts: g.parts.filter((p) => !p.hidden).length, errors: counts.errors, warnings: counts.warnings }
-}
-
 /* ---------------------------------------------------------- Demo projects */
-export function seedProjects(templates: DrawingTemplate[], prefix: string): DrawingProject[] {
+export function seedProjects(prefix: string): DrawingProject[] {
+  const templates = legacySeedTemplates()
   const t1 = templates.find((t) => t.id === 'tpl-industrial-shed')!
   const t2 = templates.find((t) => t.id === 'tpl-warehouse')!
-  const make = (i: number, title: string, clientId: string, t: DrawingTemplate, status: DrawingProject['status'], daysAgo: number, due: number, description: string): DrawingProject => {
+  const make = (i: number, title: string, clientId: string, t: LegacyTemplate, status: DrawingProject['status'], daysAgo: number, due: number, description: string): DrawingProject => {
     const s = t.params
-    const g = generate({ ...emptyLike(), structure: s, elements: t.elements })
     return {
       id: `dp-seed-${i}`,
       number: `${prefix}/26-27/${String(i).padStart(4, '0')}`,
@@ -200,7 +151,7 @@ export function seedProjects(templates: DrawingTemplate[], prefix: string): Draw
       clientId,
       designerId: 'u-vikram',
       reviewerId: 'u-sameer',
-      category: t.category,
+      category: LEGACY_CATEGORY_MAP[t.category] ?? 'sheds-warehouses',
       templateId: t.id,
       templateVersion: t.version,
       description,
@@ -208,7 +159,7 @@ export function seedProjects(templates: DrawingTemplate[], prefix: string): Draw
       customerNotes: '',
       dueDate: dateKeyDaysFromToday(due),
       status,
-      summary: { length: s.length, width: s.width, height: g.key?.ridge ?? 0, roof: s.roof.type, bays: s.bays, parts: g.parts.length, errors: 0, warnings: 0 },
+      summary: { length: s.length, width: s.width, height: ridgeOf(s), roof: s.roof.type, bays: s.bays, parts: SEED_PARTS[t.id] ?? 0, errors: 0, warnings: 0 },
       materialIds: [...new Set(Object.values(s.materials).filter(Boolean) as string[])],
       attachments: [],
       createdAt: isoDaysAgo(daysAgo, 11),
@@ -222,6 +173,9 @@ export function seedProjects(templates: DrawingTemplate[], prefix: string): Draw
   ]
 }
 
-function emptyLike() {
-  return { schema: 1 as const, units: { display: 'mm' as const, decimals: 0 }, setup: { scale: 100, boundary: { enabled: false, min: [0, 0] as [number, number], max: [0, 0] as [number, number] }, workElevation: 0 }, structure: null, overrides: {}, elements: [] as Element[], groups: [], annotations: [], layers: [], views: { floorCut: 1200, sectionY: 0, detail: { parent: 'section' as const, center: [0, 0] as [number, number], size: [1, 1] as [number, number] }, autoDims: true }, sheets: [], meta: { createdAt: T0, updatedAt: T0 } }
-}
+/**
+ * Seed summaries are fixed numbers so the store (loaded on every admin page) does not need the
+ * geometry generator. A unit test checks them against summarize().
+ */
+export const SEED_PARTS: Record<string, number> = { 'tpl-industrial-shed': 331, 'tpl-warehouse': 657 }
+export const ridgeOf = (s: StructureParams) => s.eaveHeight + (s.frame.system === 'truss' ? s.frame.trussDepth : 0) + (s.roof.type === 'gable' ? (s.width / 2) * Math.tan((Math.min(60, Math.max(0, s.roof.pitch)) * Math.PI) / 180) : 0)

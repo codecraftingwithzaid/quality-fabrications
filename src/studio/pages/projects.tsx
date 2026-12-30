@@ -16,6 +16,7 @@ import { useBusiness } from '@/store/business-store'
 import { STATUS_META } from '../commerce'
 import { ProjectStatusBadge, StudioGate, TEMPLATE_CATEGORY_META, metres } from '../components/ui'
 import { useEffectiveStatuses, useRun, useStudioAccess } from '../hooks'
+import { useTemplateLibrary } from '../library'
 import { useStudio } from '../store/studio-store'
 import { LIFECYCLE, TEMPLATE_CATEGORIES, type DrawingProject, type EffectiveStatus } from '../types'
 
@@ -45,7 +46,7 @@ function ProjectsList() {
   const user = useCurrentUser()
   const run = useRun()
   const projects = useStudio((s) => s.projects)
-  const templates = useStudio((s) => s.templates)
+  const templates = useTemplateLibrary().all
   const archive = useStudio((s) => s.archiveProjects)
   const restore = useStudio((s) => s.restoreProject)
   const update = useStudio((s) => s.updateProject)

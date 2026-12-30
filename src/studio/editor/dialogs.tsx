@@ -15,12 +15,13 @@ import { useBusiness } from '@/store/business-store'
 import { TEMPLATE_CATEGORY_META } from '../components/ui'
 import { useStudioAccess } from '../hooks'
 import { makeArc, makeCylinder, makeMember, makePrism } from '../model/components'
-import { defaultStructure } from '../model/defaults'
+import { DiffList } from '../components/diff-list'
 import { diffModels, type ModelDiff } from '../model/diff'
 import { parseModel } from '../model/serialize'
 import type { DesignModel, Element, Issue, V2 } from '../model/types'
 import { BASIS, isPlanView, projectionOf, unproj, workPlane } from '../model/views'
 import { createProjectWithModel } from '../project-factory'
+import { templateFromDesign } from '../template-from-design'
 import { submitRevision } from '../revision-actions'
 import { parseDxf } from '../sheets/dxf'
 import { useEditor } from '../store/editor-store'
@@ -53,12 +54,9 @@ export function SaveAsDialog({ open, onOpenChange, project }: { open: boolean; o
         onOpenChange(false)
         navigate(`/admin/studio/editor/${p.id}`)
       } else {
-        const s = model.structure ?? defaultStructure()
-        const span = (v: number): [number, number] => [Math.round(v * 0.6), Math.round(v * 1.5)]
-        const id = uid('tpl')
-        const now = new Date().toISOString()
-        useStudio.getState().saveTemplate({ id, name: title.trim(), category, description: description || `Created from ${project.number}.`, status: 'draft', version: 1, authorId: user.id, createdAt: now, updatedAt: now, params: structuredClone(s), ranges: { length: span(s.length), width: span(s.width), eaveHeight: span(s.eaveHeight), bays: [Math.max(1, s.bays - 3), s.bays + 5], pitch: [Math.max(0, s.roof.pitch - 5), s.roof.pitch + 10] }, roofOptions: [s.roof.type], presets: {}, configurations: [], elements: structuredClone(model.elements.filter((e) => e.kind === 'opening' || e.category !== 'custom')), sourceProjectId: project.id }, user.id)
-        toast.success('Template saved as a draft', { description: 'Review its ranges and publish it from the Template Library.', action: { label: 'Open', onClick: () => navigate(`/admin/studio/templates/${id}`) } })
+        const t = templateFromDesign(model, { id: uid('tpl'), name: title.trim(), category, description: description || `Created from ${project.number}.`, authorId: user.id, sourceProjectId: project.id, sourceNumber: project.number })
+        useStudio.getState().saveTemplate(t, user.id)
+        toast.success('Template saved as a draft', { description: 'Review its parameters and ranges, then publish it from the Template Library.', action: { label: 'Open', onClick: () => navigate(`/admin/studio/templates/${t.id}/edit`) } })
         onOpenChange(false)
       }
     } catch (e) {
@@ -121,40 +119,7 @@ export function SaveAsDialog({ open, onOpenChange, project }: { open: boolean; o
 }
 
 /* -------------------------------------------------------------- History */
-export function DiffList({ diff }: { diff: ModelDiff }) {
-  if (diff.same) return <p className="text-[13px] text-muted-foreground">No differences.</p>
-  return (
-    <div className="grid gap-3 text-[12.5px]">
-      {diff.params.length > 0 && (
-        <table className="w-full">
-          <thead>
-            <tr className="text-left text-[11px] text-muted-foreground uppercase">
-              <th className="py-1 font-semibold">Parameter</th>
-              <th className="py-1 font-semibold">Before</th>
-              <th className="py-1 font-semibold">After</th>
-            </tr>
-          </thead>
-          <tbody>
-            {diff.params.map((p) => (
-              <tr key={p.path} className="border-t border-border">
-                <td className="py-1.5 pr-2 font-medium">{p.label}</td>
-                <td className="py-1.5 pr-2 text-danger tabular-nums line-through decoration-danger/40">{p.from}</td>
-                <td className="py-1.5 font-semibold text-success tabular-nums">{p.to}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {diff.added.length > 0 && <p><span className="font-semibold text-success">Added:</span> {diff.added.map((e) => e.name).join(', ')}</p>}
-      {diff.removed.length > 0 && <p><span className="font-semibold text-danger">Removed:</span> {diff.removed.map((e) => e.name).join(', ')}</p>}
-      {diff.changed.length > 0 && <p><span className="font-semibold">Changed:</span> {diff.changed.map((e) => `${e.name} (${e.fields.slice(0, 3).join(', ')}${e.fields.length > 3 ? '…' : ''})`).join('; ')}</p>}
-      {diff.overrides > 0 && <p>{diff.overrides} member override{diff.overrides === 1 ? '' : 's'} changed</p>}
-      {diff.annotations[0] !== diff.annotations[1] && <p>Annotations: {diff.annotations[0]} → {diff.annotations[1]}</p>}
-      {diff.sheets[0] !== diff.sheets[1] && <p>Sheets: {diff.sheets[0]} → {diff.sheets[1]}</p>}
-    </div>
-  )
-}
-
+export { DiffList }
 export function HistorySheet({ open, onOpenChange, project }: { open: boolean; onOpenChange: (o: boolean) => void; project: DrawingProject }) {
   const allVersions = useStudio((s) => s.versions)
   const allRevisions = useStudio((s) => s.revisions)

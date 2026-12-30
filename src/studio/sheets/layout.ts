@@ -29,6 +29,8 @@ export interface SheetInput {
   watermark: WatermarkMode
   materials: Map<string, StudioMaterial>
   issuedOn: string
+  /** Notes generated from the design: the template it started from and its limitations. */
+  designNotes?: string[]
 }
 
 const INK = '#17181a'
@@ -288,7 +290,7 @@ function scheduleTable(input: SheetInput, cell: Cell): DItem[] {
 }
 
 function notesBlock(input: SheetInput, cell: Cell): DItem[] {
-  const notes = [...input.settings.titleBlock.notes, ...(input.project.customerNotes ? input.project.customerNotes.split('\n').filter(Boolean) : [])]
+  const notes = [...input.settings.titleBlock.notes, ...(input.designNotes ?? []), ...(input.project.customerNotes ? input.project.customerNotes.split('\n').filter(Boolean) : [])]
   const out: DItem[] = []
   let y = cell.y + 3
   const size = 2.5

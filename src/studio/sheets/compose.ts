@@ -2,10 +2,17 @@ import { formatDate, todayKey } from '@/lib/dates'
 import { useBusiness } from '@/store/business-store'
 import { useContent } from '@/store/content-store'
 import type { DesignModel, Generated } from '../model/types'
+import { findTemplate } from '../library'
 import { useStudio } from '../store/studio-store'
+import { templateSheetNote } from '../templates'
 import type { DrawingProject, WatermarkMode } from '../types'
 import type { SheetInput } from './layout'
 
+function designNotes(model: DesignModel) {
+  const t = findTemplate(model.meta.templateId)
+  const note = templateSheetNote(model, t ? { ...t, version: model.meta.templateVersion ?? t.version } : undefined)
+  return note ? [note] : []
+}
 /** Collects everything a sheet needs from the existing stores (company, client, team, revisions). */
 export function composeSheetInput(opts: { project: DrawingProject; model: DesignModel; gen: Generated; watermark: WatermarkMode; revisionId?: string }): SheetInput {
   const studio = useStudio.getState()
@@ -31,5 +38,6 @@ export function composeSheetInput(opts: { project: DrawingProject; model: Design
     watermark: opts.watermark,
     materials: new Map(studio.materials.map((m) => [m.id, m])),
     issuedOn: formatDate(todayKey()),
+    designNotes: designNotes(opts.model),
   }
 }

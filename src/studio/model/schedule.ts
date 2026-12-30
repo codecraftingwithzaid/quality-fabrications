@@ -1,3 +1,4 @@
+import { insetPolygon } from './shapes'
 import { dist, polygonArea } from './math'
 import { CATEGORY_LABELS } from './generate'
 import { profileArea, profileLabel } from './profiles'
@@ -28,6 +29,7 @@ const PREFIX: Record<PartCategory, string> = {
   column: 'C', rafter: 'R', truss: 'T', beam: 'BM', purlin: 'P', girt: 'G', bracing: 'BR', 'eave-strut': 'ES', 'base-plate': 'BP', 'connection-plate': 'CP', stiffener: 'SF', 'anchor-bolt': 'AB', foundation: 'F',
   'roof-sheet': 'RS', skylight: 'SK', gutter: 'GU', downpipe: 'DP', 'wall-panel': 'WP', door: 'D', shutter: 'SH', window: 'W', vent: 'V', louver: 'LV', partition: 'PT',
   stair: 'ST', platform: 'PL', handrail: 'HR', ladder: 'LD', walkway: 'WK', custom: 'X',
+  plate: 'PLT', shell: 'SL', infill: 'IN', accessory: 'AC',
 }
 const SHEETS = new Set<PartCategory>(['roof-sheet', 'skylight', 'wall-panel'])
 
@@ -51,6 +53,18 @@ function describe(part: Part): { key: string; description: string; length?: numb
       const area = Math.abs(polygonArea(s.outline))
       const sheet = SHEETS.has(part.category)
       return { key: sheet ? `sheet|${Math.round(s.height)}` : `prism|${Math.round(area)}|${Math.round(s.height)}`, description: sheet ? `Profile depth ${Math.round(s.height)}` : `Polygon ${Math.round(area / 1e6 * 100) / 100} m² × ${Math.round(s.height)}`, area, volume: area * s.height }
+    }
+    case 'loft': {
+      // Prismatoid volume (exact for ruled solids between parallel polygons); shells subtract the inner solid.
+      const mid = s.bottom.map((p, i) => [(p[0] + s.top[i]![0]) / 2, (p[1] + s.top[i]![1]) / 2] as [number, number])
+      const solid = (b: typeof s.bottom, t: typeof s.top, m: typeof s.bottom) => (s.height / 6) * (Math.abs(polygonArea(b)) + 4 * Math.abs(polygonArea(m)) + Math.abs(polygonArea(t)))
+      let volume = solid(s.bottom, s.top, mid)
+      if (s.wall && s.wall > 0) volume -= solid(insetPolygon(s.bottom, s.wall), insetPolygon(s.top, s.wall), insetPolygon(mid, s.wall))
+      const span = (r: typeof s.bottom) => Math.round(Math.max(...r.map((p) => Math.hypot(p[0], p[1]))) * 2)
+      const round = s.bottom.length >= 12
+      const d0 = span(s.bottom)
+      const d1 = span(s.top)
+      return { key: `loft|${d0}|${d1}|${Math.round(s.height)}|${s.wall ?? 0}`, description: `${round ? 'Cone' : 'Pyramid'} ${round ? 'Ø' : ''}${d0} → ${round ? 'Ø' : ''}${d1} × ${Math.round(s.height)}${s.wall ? `, t ${s.wall}` : ''}`, area: 0, volume: Math.max(0, volume) }
     }
   }
 }

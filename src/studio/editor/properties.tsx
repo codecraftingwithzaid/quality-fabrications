@@ -1,22 +1,25 @@
 import * as React from 'react'
 import { toast } from 'sonner'
-import { AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, Copy, Eye, EyeOff, Group, Lock, LockOpen, Plus, RotateCcw, Scissors, Trash2, Ungroup, X } from 'lucide-react'
+import { AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignStartHorizontal, AlignStartVertical, Boxes, Copy, Eye, EyeOff, Group, Lock, LockOpen, Plus, RotateCcw, Scissors, Trash2, Ungroup, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Segmented, Switch } from '@/components/ui/controls'
 import { Input, NativeSelect, Textarea } from '@/components/ui/input'
 import { Tooltip } from '@/components/ui/menu'
 import { cn, uid } from '@/lib/utils'
+import { FamilyFields } from '../components/family-fields'
 import { NumberInput, ParamRow } from '../components/fields'
-import { ELEMENT_FIELDS, getPath, makeBox, makeCylinder, makeMember, setPath, translateElement } from '../model/components'
+import { ELEMENT_FIELDS, getPath, setPath, translateElement } from '../model/components'
+import { elementFromPart, explodeAssembly } from '../model/explode'
+import { getFamily } from '../model/families'
 import { CATEGORY_LABELS, LAYER } from '../model/generate'
-import { add, applyM3, axisAngleM3, bbox2, cross, dist, dot, eulerToM3, m3ToEuler, norm, sub, type Box2 } from '../model/math'
+import { add, bbox2, dist, norm, sub, type Box2 } from '../model/math'
 import { profileLabel } from '../model/profiles'
 import { componentSchedule } from '../model/schedule'
 import { boundsOf, shapeCorners } from '../model/shapes'
 import { DISPLAY_UNITS, formatLength, formatWeight, scaleLabel, STANDARD_SCALES } from '../model/units'
 import { BASIS, proj, projectionOf, VIEW_LABELS } from '../model/views'
-import { VIEW_KEYS, type Annotation, type DesignModel, type Element, type Part, type V3 } from '../model/types'
+import { VIEW_KEYS, type Annotation, type AssemblyElement, type DesignModel, type Element, type Part, type V3, type WallSide } from '../model/types'
 import { useEditor } from '../store/editor-store'
 import { useStudio } from '../store/studio-store'
 import { ProfileField } from './left-panel'
@@ -34,9 +37,9 @@ export function PropertiesPanel() {
         <p className="truncate text-[13.5px] font-semibold">{total === 0 ? 'Design model' : total === 1 ? (elements[0]?.name ?? parts[0]?.label ?? annotationName(annotations[0]!)) : `${total} items selected`}</p>
       </div>
       {total === 0 && <ModelProperties model={model} />}
-      {total === 1 && elements[0] && <ElementProperties el={elements[0]} />}
-      {total === 1 && parts[0] && <PartProperties part={parts[0]} />}
-      {total === 1 && annotations[0] && <AnnotationProperties a={annotations[0]} />}
+      {total === 1 && elements[0] && <ElementProperties key={elements[0].id} el={elements[0]} />}
+      {total === 1 && parts[0] && <PartProperties key={parts[0].id} part={parts[0]} />}
+      {total === 1 && annotations[0] && <AnnotationProperties key={annotations[0].id} a={annotations[0]} />}
       {total > 1 && <MultiProperties />}
     </div>
   )
@@ -217,8 +220,9 @@ function ElementProperties({ el }: { el: Element }) {
             </ParamRow>
           </>
         )}
-        {'position' in el && <Vec label="Position" value={el.position} onChange={(v) => update({ position: v } as Partial<Element>)} disabled={disabled} />}
-        {'rotation' in el && <Rot value={el.rotation} onChange={(v) => update({ rotation: v } as Partial<Element>)} disabled={disabled} />}
+        {el.kind === 'assembly' && el.host && <p className="text-[12px] leading-snug text-muted-foreground">Placed on the {el.host.wall} wall; position and rotation follow the wall. Choose “Own position” under Placement to move it freely.</p>}
+        {'position' in el && <Vec label="Position" value={el.position} onChange={(v) => update({ position: v } as Partial<Element>)} disabled={disabled || (el.kind === 'assembly' && !!el.host)} />}
+        {'rotation' in el && <Rot value={el.rotation} onChange={(v) => update({ rotation: v } as Partial<Element>)} disabled={disabled || (el.kind === 'assembly' && !!el.host)} />}
         {el.kind === 'opening' && (
           <>
             <ParamRow label="Type">
@@ -265,6 +269,7 @@ function ElementProperties({ el }: { el: Element }) {
           </div>
         )}
       </Block>
+      {el.kind === 'assembly' && <AssemblyBlocks el={el} disabled={disabled} />}
       <Block title="Appearance">
         <MaterialSelect value={el.materialId} onChange={(v) => update({ materialId: v })} disabled={readOnly} />
         <MaterialSelect label="Finish" coating value={el.finishId} onChange={(v) => update({ finishId: v })} disabled={readOnly} />
@@ -301,6 +306,78 @@ function ElementProperties({ el }: { el: Element }) {
   )
 }
 
+/* ---------------------------------------------------------- Assembly */
+function AssemblyBlocks({ el, disabled }: { el: AssemblyElement; disabled: boolean }) {
+  const commit = useEditor((s) => s.commit)
+  const hasStructure = useEditor((s) => !!s.model?.structure)
+  const readOnly = useEditor((s) => !!s.readOnly)
+  const units = useUnits()
+  const fam = getFamily(el.family)
+  const update = (fn: (x: AssemblyElement) => AssemblyElement) => commit((m) => ({ ...m, elements: m.elements.map((x) => (x.id === el.id && x.kind === 'assembly' ? fn(x) : x)) }))
+  const explode = () => {
+    const model = useEditor.getState().model
+    if (!model) return
+    const r = explodeAssembly(model, generateCached(model), el.id, (kind) => uid(kind === 'group' ? 'grp' : 'el'))
+    if (!r) return toast.info('Nothing to explode: this assembly generates no parts with its current parameters')
+    commit(() => r.model)
+    useEditor.getState().select(r.ids)
+    toast.success(`${el.name} exploded into ${r.ids.length} free elements`, { description: 'They are grouped and no longer follow the family parameters. Undo brings the assembly back.' })
+  }
+  if (!fam)
+    return (
+      <Block title="Parameters">
+        <p className="text-[12px] leading-snug text-danger">The “{el.family}” family is not available in this version of the Studio. The element is kept unchanged.</p>
+      </Block>
+    )
+  return (
+    <>
+      <Block title={`${fam.label} parameters`}>
+        <FamilyFields family={fam} params={el.params} onChange={(k, v) => update((x) => ({ ...x, params: { ...x.params, [k]: v } }))} disabled={disabled} lengthUnit={units} />
+        <p className="text-[11.5px] leading-snug text-muted-foreground">Family v{el.familyVersion}{el.familyVersion < fam.version ? ` (upgraded to v${fam.version} when generated)` : ''}. Indicative sizes, not a structural design.</p>
+      </Block>
+      {(fam.hostable || el.host) && (
+        <Block title="Placement">
+          <ParamRow label="Attached to">
+            <NativeSelect value={el.host?.wall ?? ''} disabled={disabled || (!hasStructure && !el.host)} className="h-8 text-[12.5px]" onChange={(e) => update((x) => ({ ...x, host: e.target.value ? { wall: e.target.value as WallSide, offset: x.host?.offset ?? 3000, elevation: x.host?.elevation ?? 0 } : undefined }))}>
+              <option value="">Own position</option>
+              <option value="front">Front wall</option>
+              <option value="rear">Rear wall</option>
+              <option value="left">Left wall</option>
+              <option value="right">Right wall</option>
+            </NativeSelect>
+          </ParamRow>
+          {el.host && (
+            <>
+              <ParamRow label="Centre along wall">
+                <NumberInput size="sm" unit={units} value={el.host.offset} min={0} max={300000} disabled={disabled} onCommit={(v) => update((x) => (x.host ? { ...x, host: { ...x.host, offset: v } } : x))} />
+              </ParamRow>
+              <ParamRow label="Elevation">
+                <NumberInput size="sm" unit={units} value={el.host.elevation} min={0} max={60000} disabled={disabled} onCommit={(v) => update((x) => (x.host ? { ...x, host: { ...x.host, elevation: v } } : x))} />
+              </ParamRow>
+            </>
+          )}
+          {!hasStructure && !el.host && <p className="text-[11.5px] text-muted-foreground">Wall placement needs a parametric shed in the design.</p>}
+        </Block>
+      )}
+      {fam.notes.length > 0 && (
+        <Block title="Not modelled">
+          <ul className="grid list-disc gap-1 pl-4 text-[11.5px] leading-snug text-muted-foreground">
+            {fam.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </Block>
+      )}
+      <Block>
+        <Button variant="outline" size="sm" disabled={readOnly || el.locked} onClick={explode} className="justify-self-start">
+          <Boxes /> Explode into free elements
+        </Button>
+        <p className="text-[11.5px] leading-snug text-muted-foreground">Replaces the assembly with its members as free, editable elements. They stop following these parameters.</p>
+      </Block>
+    </>
+  )
+}
+
 /* -------------------------------------------------------------- Part */
 function PartProperties({ part }: { part: Part }) {
   const readOnly = useEditor((s) => !!s.readOnly)
@@ -312,21 +389,7 @@ function PartProperties({ part }: { part: Part }) {
   const shape = part.shape
   const detach = () => {
     const id = uid('el')
-    let el: Element | null = null
-    if (shape.type === 'member') el = { ...makeMember(id, shape.start, shape.end, shape.profile, part.category, `${part.label} (detached)`), roll: shape.roll } as Element
-    else if (shape.type === 'box') {
-      const m = eulerToM3(shape.rotation)
-      const pos = sub(shape.center, applyM3(m, [0, 0, shape.size[2] / 2]))
-      el = makeBox(id, pos, shape.size, shape.rotation, part.category, `${part.label} (detached)`)
-    } else if (shape.type === 'cylinder') {
-      const axis = norm(sub(shape.end, shape.start))
-      const z: V3 = [0, 0, 1]
-      const c = cross(z, axis)
-      const rot = Math.hypot(...c) < 1e-9 ? ([dot(z, axis) < 0 ? 180 : 0, 0, 0] as V3) : m3ToEuler(axisAngleM3(c, Math.acos(Math.max(-1, Math.min(1, dot(z, axis))))))
-      el = { ...makeCylinder(id, shape.start, shape.radius, dist(shape.start, shape.end), rot), name: `${part.label} (detached)`, category: part.category }
-    } else el = { id, name: `${part.label} (detached)`, category: part.category, layerId: LAYER.custom, visible: true, locked: false, metadata: {}, kind: 'prism', position: shape.origin, rotation: shape.rotation, outline: shape.outline, height: shape.height }
-    if (!el) return
-    const detached = { ...el, materialId: part.materialId, finishId: part.finishId, colour: part.colour, layerId: LAYER.custom, metadata: { detachedFrom: part.id } }
+    const detached: Element = { ...elementFromPart(part, id, `${part.label} (detached)`), visible: true, layerId: LAYER.custom, metadata: { detachedFrom: part.id } }
     commit((m) => ({ ...m, elements: [...m.elements, detached], overrides: { ...m.overrides, [part.id]: { ...m.overrides[part.id], detached: true } } }))
     useEditor.getState().select([id])
     toast.success('Member detached', { description: 'It no longer follows the parameters. Delete the copy and clear the override to re-attach.' })

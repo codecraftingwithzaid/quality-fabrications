@@ -1,0 +1,2420 @@
+[
+ {
+  "id": "tpl-industrial-shed",
+  "name": "Industrial shed — portal frame",
+  "category": "industrial-shed",
+  "description": "Portal frame shed with gable roof, girts, bracing and full cladding. Reference size 30 × 15 × 8 m.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 30000,
+   "width": 15000,
+   "eaveHeight": 8000,
+   "bays": 5,
+   "roof": {
+    "type": "gable",
+    "pitch": 10,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 400,
+     "b": 180,
+     "t": 8,
+     "tf": 12
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 350,
+     "b": 160,
+     "t": 7,
+     "tf": 11
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 2,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    12000,
+    90000
+   ],
+   "width": [
+    8000,
+    36000
+   ],
+   "eaveHeight": [
+    4000,
+    14000
+   ],
+   "bays": [
+    2,
+    15
+   ],
+   "pitch": [
+    5,
+    20
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-is-sh1",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 7500,
+    "width": 4000,
+    "height": 4500,
+    "sill": 0
+   }
+  ]
+ },
+ {
+  "id": "tpl-warehouse",
+  "name": "Warehouse — 60 × 30 m",
+  "category": "warehouse",
+  "description": "Wide-span warehouse with skylights and truck shutters.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 60000,
+   "width": 30000,
+   "eaveHeight": 10000,
+   "bays": 8,
+   "roof": {
+    "type": "gable",
+    "pitch": 6,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 600,
+     "b": 220,
+     "t": 10,
+     "tf": 16
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 550,
+     "b": 200,
+     "t": 9,
+     "tf": 14
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 4,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1500,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 700,
+    "width": 400,
+    "thickness": 25
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 2000,
+    "width": 2000,
+    "depth": 1000
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": true,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 6,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    30000,
+    150000
+   ],
+   "width": [
+    18000,
+    60000
+   ],
+   "eaveHeight": [
+    6000,
+    16000
+   ],
+   "bays": [
+    4,
+    20
+   ],
+   "pitch": [
+    3,
+    12
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-wh-sh1",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 9000,
+    "width": 5000,
+    "height": 6000,
+    "sill": 0
+   },
+   {
+    "id": "tpl-wh-sh2",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 21000,
+    "width": 5000,
+    "height": 6000,
+    "sill": 0
+   },
+   {
+    "id": "tpl-wh-d1",
+    "name": "Door",
+    "category": "door",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "door",
+    "wall": "left",
+    "offset": 11250,
+    "width": 1000,
+    "height": 2100,
+    "sill": 0
+   }
+  ]
+ },
+ {
+  "id": "tpl-factory",
+  "name": "Factory building with skylights",
+  "category": "factory",
+  "description": "Production hall with skylight strips, windows and a main shutter.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 48000,
+   "width": 24000,
+   "eaveHeight": 9000,
+   "bays": 8,
+   "roof": {
+    "type": "gable",
+    "pitch": 8,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 500,
+     "b": 200,
+     "t": 9,
+     "tf": 14
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 450,
+     "b": 180,
+     "t": 8,
+     "tf": 12
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 3,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": true,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    24000,
+    120000
+   ],
+   "width": [
+    12000,
+    45000
+   ],
+   "eaveHeight": [
+    5000,
+    14000
+   ],
+   "bays": [
+    4,
+    20
+   ],
+   "pitch": [
+    5,
+    15
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-f-sh1",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 9000,
+    "width": 5000,
+    "height": 5500,
+    "sill": 0
+   },
+   {
+    "id": "tpl-f-w1",
+    "name": "Window",
+    "category": "window",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "window",
+    "wall": "left",
+    "offset": 9000,
+    "width": 1500,
+    "height": 1200,
+    "sill": 1200
+   },
+   {
+    "id": "tpl-f-w2",
+    "name": "Window",
+    "category": "window",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "window",
+    "wall": "left",
+    "offset": 21000,
+    "width": 1500,
+    "height": 1200,
+    "sill": 1200
+   },
+   {
+    "id": "tpl-f-w3",
+    "name": "Window",
+    "category": "window",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "window",
+    "wall": "left",
+    "offset": 33000,
+    "width": 1500,
+    "height": 1200,
+    "sill": 1200
+   }
+  ]
+ },
+ {
+  "id": "tpl-steel-structure",
+  "name": "Steel truss structure",
+  "category": "steel-structure",
+  "description": "Truss roof on columns for long spans with light members.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 36000,
+   "width": 18000,
+   "eaveHeight": 7000,
+   "bays": 6,
+   "roof": {
+    "type": "gable",
+    "pitch": 12,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "truss",
+    "column": {
+     "shape": "I",
+     "d": 400,
+     "b": 180,
+     "t": 8,
+     "tf": 12
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 350,
+     "b": 160,
+     "t": 7,
+     "tf": 11
+    },
+    "trussDepth": 900,
+    "trussPanels": 10,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 2,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    18000,
+    90000
+   ],
+   "width": [
+    12000,
+    40000
+   ],
+   "eaveHeight": [
+    4000,
+    12000
+   ],
+   "bays": [
+    3,
+    15
+   ],
+   "pitch": [
+    8,
+    20
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono",
+   "curved"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": []
+ },
+ {
+  "id": "tpl-commercial-shed",
+  "name": "Commercial shed — mono-slope",
+  "category": "commercial-shed",
+  "description": "Mono-slope shed for showrooms and retail sheds.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 20000,
+   "width": 12000,
+   "eaveHeight": 5000,
+   "bays": 4,
+   "roof": {
+    "type": "mono",
+    "pitch": 5,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 1,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 2,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    8000,
+    40000
+   ],
+   "width": [
+    6000,
+    18000
+   ],
+   "eaveHeight": [
+    3000,
+    8000
+   ],
+   "bays": [
+    2,
+    8
+   ],
+   "pitch": [
+    3,
+    10
+   ]
+  },
+  "roofOptions": [
+   "mono",
+   "gable"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-cs-d1",
+    "name": "Entrance door",
+    "category": "door",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "door",
+    "wall": "front",
+    "offset": 3000,
+    "width": 2000,
+    "height": 2400,
+    "sill": 0
+   },
+   {
+    "id": "tpl-cs-w1",
+    "name": "Window",
+    "category": "window",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "window",
+    "wall": "left",
+    "offset": 7500,
+    "width": 2000,
+    "height": 1500,
+    "sill": 1000
+   },
+   {
+    "id": "tpl-cs-w2",
+    "name": "Window",
+    "category": "window",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "window",
+    "wall": "left",
+    "offset": 12500,
+    "width": 2000,
+    "height": 1500,
+    "sill": 1000
+   }
+  ]
+ },
+ {
+  "id": "tpl-parking-shed",
+  "name": "Parking shed",
+  "category": "parking-shed",
+  "description": "Open-sided mono-slope parking canopy.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 25000,
+   "width": 6000,
+   "eaveHeight": 3000,
+   "bays": 5,
+   "roof": {
+    "type": "mono",
+    "pitch": 5,
+    "rise": 2500,
+    "overhang": 400,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "RHS",
+     "d": 200,
+     "b": 200,
+     "t": 8,
+     "tf": 12
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 0,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": false,
+    "ends": false
+   },
+   "bracing": {
+    "roof": true,
+    "walls": false,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 350,
+    "width": 350,
+    "thickness": 16
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1000,
+    "width": 1000,
+    "depth": 800
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "none",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    6000,
+    60000
+   ],
+   "width": [
+    4500,
+    12000
+   ],
+   "eaveHeight": [
+    2400,
+    4500
+   ],
+   "bays": [
+    1,
+    15
+   ],
+   "pitch": [
+    3,
+    10
+   ]
+  },
+  "roofOptions": [
+   "mono",
+   "gable"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   }
+  ],
+  "elements": []
+ },
+ {
+  "id": "tpl-agricultural-shed",
+  "name": "Agricultural shed — curved roof",
+  "category": "agricultural-shed",
+  "description": "Curved roof shed with low walls for farm storage.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 30000,
+   "width": 12000,
+   "eaveHeight": 5000,
+   "bays": 6,
+   "roof": {
+    "type": "curved",
+    "pitch": 10,
+    "rise": 2000,
+    "overhang": 500,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 1,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "partial",
+    "wallHeight": 1500,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    12000,
+    60000
+   ],
+   "width": [
+    8000,
+    24000
+   ],
+   "eaveHeight": [
+    3000,
+    8000
+   ],
+   "bays": [
+    3,
+    15
+   ],
+   "pitch": [
+    0,
+    0
+   ]
+  },
+  "roofOptions": [
+   "curved",
+   "gable"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   }
+  ],
+  "elements": []
+ },
+ {
+  "id": "tpl-workshop",
+  "name": "Workshop with mezzanine",
+  "category": "workshop",
+  "description": "Compact workshop with a steel mezzanine and stair.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 18000,
+   "width": 12000,
+   "eaveHeight": 6000,
+   "bays": 3,
+   "roof": {
+    "type": "gable",
+    "pitch": 15,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 350,
+     "b": 170,
+     "t": 8,
+     "tf": 11
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 1,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    9000,
+    36000
+   ],
+   "width": [
+    8000,
+    20000
+   ],
+   "eaveHeight": [
+    4500,
+    9000
+   ],
+   "bays": [
+    2,
+    8
+   ],
+   "pitch": [
+    8,
+    20
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-ws-sh1",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 3000,
+    "width": 3500,
+    "height": 4000,
+    "sill": 0
+   },
+   {
+    "id": "tpl-ws-pl",
+    "name": "Mezzanine platform",
+    "category": "platform",
+    "layerId": "ly-components",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "presetId": "cp-platform",
+    "materialId": "mat-checker",
+    "kind": "platform",
+    "position": [
+     9000,
+     14500,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     5000,
+     4000
+    ],
+    "height": 3000,
+    "deck": 8,
+    "handrailSides": [
+     "n",
+     "e",
+     "w"
+    ]
+   },
+   {
+    "id": "tpl-ws-st",
+    "name": "Mezzanine stair",
+    "category": "stair",
+    "layerId": "ly-components",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "presetId": "cp-stair",
+    "kind": "stair",
+    "position": [
+     7200,
+     8500,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     90
+    ],
+    "width": 1000,
+    "rise": 3000,
+    "going": 250,
+    "maxRiser": 180,
+    "handrails": true
+   }
+  ]
+ },
+ {
+  "id": "tpl-storage",
+  "name": "Storage structure",
+  "category": "storage",
+  "description": "Closed storage shed with a single shutter.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 24000,
+   "width": 10000,
+   "eaveHeight": 5000,
+   "bays": 4,
+   "roof": {
+    "type": "gable",
+    "pitch": 10,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 300,
+     "b": 150,
+     "t": 7,
+     "tf": 10
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 1,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": true,
+    "ends": true
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": true,
+    "walls": "full",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": true,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    9000,
+    48000
+   ],
+   "width": [
+    6000,
+    18000
+   ],
+   "eaveHeight": [
+    3000,
+    8000
+   ],
+   "bays": [
+    2,
+    10
+   ],
+   "pitch": [
+    5,
+    18
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [
+   {
+    "id": "cfg-closed",
+    "name": "Closed",
+    "description": "Full height wall cladding on all sides.",
+    "patch": {
+     "cladding": {
+      "walls": "full"
+     },
+     "girts": {
+      "sides": true,
+      "ends": true
+     }
+    }
+   },
+   {
+    "id": "cfg-open",
+    "name": "Open sided",
+    "description": "Roof only, no wall cladding or girts.",
+    "patch": {
+     "cladding": {
+      "walls": "none"
+     },
+     "girts": {
+      "sides": false,
+      "ends": false
+     },
+     "bracing": {
+      "walls": true
+     }
+    }
+   },
+   {
+    "id": "cfg-partial",
+    "name": "Partial walls",
+    "description": "Wall cladding up to 3 m.",
+    "patch": {
+     "cladding": {
+      "walls": "partial",
+      "wallHeight": 3000
+     }
+    }
+   }
+  ],
+  "elements": [
+   {
+    "id": "tpl-st-sh1",
+    "name": "Rolling shutter",
+    "category": "shutter",
+    "layerId": "ly-openings",
+    "visible": true,
+    "locked": false,
+    "metadata": {},
+    "kind": "opening",
+    "type": "shutter",
+    "wall": "front",
+    "offset": 2500,
+    "width": 3500,
+    "height": 4000,
+    "sill": 0
+   }
+  ]
+ },
+ {
+  "id": "tpl-custom",
+  "name": "Custom structure — blank frame",
+  "category": "custom",
+  "description": "Bare two-bay frame to start a custom design.",
+  "status": "published",
+  "version": 1,
+  "authorId": "u-vikram",
+  "createdAt": "2026-11-02T06:30:00.000Z",
+  "updatedAt": "2026-11-02T06:30:00.000Z",
+  "publishedAt": "2026-11-02T06:30:00.000Z",
+  "params": {
+   "kind": "shed",
+   "length": 12000,
+   "width": 8000,
+   "eaveHeight": 4500,
+   "bays": 2,
+   "roof": {
+    "type": "gable",
+    "pitch": 10,
+    "rise": 2500,
+    "overhang": 600,
+    "segments": 12
+   },
+   "frame": {
+    "system": "portal",
+    "column": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    },
+    "rafter": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    },
+    "trussDepth": 900,
+    "trussPanels": 8,
+    "chord": {
+     "shape": "C",
+     "d": 150,
+     "b": 75,
+     "t": 5.7,
+     "tf": 9
+    },
+    "web": {
+     "shape": "L",
+     "d": 65,
+     "b": 65,
+     "t": 6
+    }
+   },
+   "endWalls": {
+    "posts": 0,
+    "post": {
+     "shape": "I",
+     "d": 250,
+     "b": 125,
+     "t": 6,
+     "tf": 9
+    }
+   },
+   "purlins": {
+    "spacing": 1400,
+    "profile": {
+     "shape": "C",
+     "d": 200,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    }
+   },
+   "girts": {
+    "spacing": 1600,
+    "profile": {
+     "shape": "C",
+     "d": 150,
+     "b": 65,
+     "t": 2,
+     "lip": 20
+    },
+    "sides": false,
+    "ends": false
+   },
+   "bracing": {
+    "roof": true,
+    "walls": true,
+    "pattern": "end-bays",
+    "profile": {
+     "shape": "ROD",
+     "d": 20,
+     "b": 20,
+     "t": 20
+    }
+   },
+   "basePlate": {
+    "length": 500,
+    "width": 300,
+    "thickness": 20
+   },
+   "anchorBolts": {
+    "enabled": true,
+    "diameter": 24,
+    "length": 600
+   },
+   "foundations": {
+    "enabled": true,
+    "length": 1500,
+    "width": 1500,
+    "depth": 900
+   },
+   "cladding": {
+    "roof": false,
+    "walls": "none",
+    "wallHeight": 3000,
+    "profileDepth": 28
+   },
+   "skylights": {
+    "enabled": false,
+    "everyNthBay": 2,
+    "width": 1100
+   },
+   "gutters": {
+    "enabled": false,
+    "downpipesPerSide": 3,
+    "width": 300,
+    "depth": 200
+   },
+   "materials": {
+    "steel": "mat-ms-primer",
+    "secondary": "mat-galv",
+    "roof": "mat-roof-cc",
+    "wall": "mat-wall-cc",
+    "skylight": "mat-polycarbonate",
+    "concrete": "mat-concrete",
+    "bolts": "mat-galv"
+   }
+  },
+  "ranges": {
+   "length": [
+    3000,
+    120000
+   ],
+   "width": [
+    3000,
+    60000
+   ],
+   "eaveHeight": [
+    2400,
+    20000
+   ],
+   "bays": [
+    1,
+    40
+   ],
+   "pitch": [
+    0,
+    45
+   ]
+  },
+  "roofOptions": [
+   "gable",
+   "mono",
+   "curved",
+   "flat"
+  ],
+  "presets": {
+   "column": "cp-col-400",
+   "rafter": "cp-raf-350",
+   "purlin": "cp-pur-200",
+   "girt": "cp-girt-150",
+   "bracing": "cp-brace-rod"
+  },
+  "configurations": [],
+  "elements": []
+ }
+]

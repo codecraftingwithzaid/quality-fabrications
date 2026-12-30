@@ -1,6 +1,6 @@
 import { add, applyM3, axisAngleM3, dot, eulerToM3, m3ToEuler, mul, mulM3, rotateAbout, sub } from './math'
-import { LAYER, MAT } from './generate'
-import type { Element, ElementKind, OpeningType, PartCategory, Profile, StructureParams, V3, WallSide } from './types'
+import { LAYER, MAT } from './constants'
+import type { Element, ElementKind, OpeningType, PartCategory, Profile, StructureParams, V2, V3, WallSide } from './types'
 import type { ComponentPreset, ParamRule, PresetCategory } from '../types'
 
 /* ------------------------------------------------------- Library groups */
@@ -84,6 +84,8 @@ export const ELEMENT_FIELDS: Record<ElementKind, ParamSpec[]> = {
   ladder: PRESET_PARAMS.ladder,
   handrail: [mm('height', 'Height', 600, 1500), mm('postSpacing', 'Post spacing', 300, 3000)],
   walkway: [mm('width', 'Width', 450, 3000)],
+  assembly: [],
+  loft: [mm('height', 'Height')],
 }
 
 /** Geometry sanity ranges per element type, used by validation. */
@@ -255,6 +257,10 @@ export function scaleElement(el: Element, f: number, pivot: V3, keep: V3 | null)
       return { ...el, position, outline: el.outline.map(([x, y]) => [x * f, y * f] as [number, number]), height: keepLocal(el.rotation, [0, 0, 1]) ? el.height : el.height * f }
     case 'arc':
       return { ...el, position, radius: el.radius * f }
+    case 'loft': {
+      const s2 = (pts: V2[]) => pts.map(([x, y]) => [x * f, y * f] as V2)
+      return { ...el, position, bottom: s2(el.bottom), top: s2(el.top), height: keepLocal(el.rotation, [0, 0, 1]) ? el.height : el.height * f }
+    }
     case 'platform':
       return { ...el, position, size: [el.size[0] * f, el.size[1] * f] }
     case 'stair':

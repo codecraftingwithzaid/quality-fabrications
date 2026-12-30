@@ -13,15 +13,16 @@ import { cn } from '@/lib/utils'
 import { roleLabel } from '../access'
 import { StudioGate } from '../components/ui'
 import { useStudioAccess } from '../hooks'
+import { findTemplate } from '../library'
 import { defaultStructure } from '../model/defaults'
 import { parseModel } from '../model/serialize'
 import { formatLength } from '../model/units'
 import { VIEW_KEYS, type DesignModel, type ViewKey } from '../model/types'
 import { VIEW_LABELS, VIEW_SHORT } from '../model/views'
-import { materialIdsOf, modelFromTemplate, structureFromTemplate } from '../project-factory'
+import { materialIdsOf, modelFromTemplate } from '../project-factory'
 import { DRAW_TOOLS, useEditor, type Tool } from '../store/editor-store'
 import { clearRecovery, modelDb, readRecovery, versionKey, workKey, writeRecovery } from '../store/model-db'
-import { summarize } from '../store/seed'
+import { summarize } from '../model/summary'
 import { useStudio } from '../store/studio-store'
 import { LeftPanel, ToolRail } from './left-panel'
 import { PropertiesPanel } from './properties'
@@ -68,8 +69,8 @@ function EditorLoader() {
           if (!r.ok) throw new Error(`The saved model could not be read. ${r.error}`)
           model = r.model
         } else {
-          const t = st.templates.find((x) => x.id === p.templateId)
-          model = modelFromTemplate(t, t ? structureFromTemplate(t) : defaultStructure(), st.settings)
+          const t = findTemplate(p.templateId)
+          model = t ? modelFromTemplate(t, st.settings) : modelFromTemplate(undefined, st.settings, { structure: defaultStructure() })
           if (access.can('model.edit')) await modelDb.put(workKey(id), { model, savedAt: new Date().toISOString(), savedBy: user.id })
         }
         const rec = readRecovery(id)

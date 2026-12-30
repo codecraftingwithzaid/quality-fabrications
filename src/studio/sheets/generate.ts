@@ -1,5 +1,6 @@
 import { uid } from '@/lib/utils'
 import { generate } from '../model/generate'
+import { geometryHash } from '../model/geometry-hash'
 import { modelHash } from '../model/serialize'
 import { VIEW_KEYS } from '../model/types'
 import { fileDb, modelDb } from '../store/model-db'
@@ -30,6 +31,14 @@ export async function loadRevisionModel(rev: Revision) {
   return snap.model
 }
 
+export const GEOMETRY_CHANGED = 'The geometry generated from this revision today differs from the geometry that was reviewed (a Studio generator has changed since). Submit a new revision for review, or a Studio administrator can override with a reason.'
+/** Regenerates a revision and compares the geometry with the fingerprint recorded at submission. */
+export async function checkRevisionGeometry(rev: Revision): Promise<'same' | 'changed' | 'unchecked'> {
+  if (!rev.geometryHash) return 'unchecked'
+  const model = await loadRevisionModel(rev)
+  return (await geometryHash(generate(model))) === rev.geometryHash ? 'same' : 'changed'
+}
+
 /**
  * Generates deliverable files from an immutable revision snapshot. The watermark is part of the
  * drawing content, so every PDF, PNG and DXF carries it. Model files are only produced unwatermarked.
@@ -40,6 +49,8 @@ export async function generateDeliverable(args: { project: DrawingProject; revis
   say('Checking the revision snapshot…')
   const model = await loadRevisionModel(revision)
   const gen = generate(model)
+  const geometry = revision.geometryHash ? ((await geometryHash(gen)) === revision.geometryHash ? 'same' : 'changed') : 'unchecked'
+  if (geometry === 'changed' && watermark !== 'preview' && !args.override?.trim()) throw new Error(GEOMETRY_CHANGED)
   const input = composeSheetInput({ project, model, gen, watermark, revisionId: revision.id })
   const id = uid('dlv')
   const files: DeliverableFile[] = []
@@ -104,7 +115,7 @@ export async function generateDeliverable(args: { project: DrawingProject; revis
       await put(`${base}-customer-package.zip`, await zip([...bundle.filter((b) => !b.name.endsWith('-customer-package.zip')), { name: 'README.txt', data: readme }]), 'zip')
     }
     if (!files.length) throw new Error('Choose at least one file type')
-    const d: Deliverable = { id, projectId: project.id, revisionId: revision.id, revisionLabel: revision.label, title: `Rev ${revision.label} ${watermark === 'preview' ? 'concept preview' : 'drawing set'}`, files, watermark, createdAt: created, createdBy: actorId, state: 'generated', allowDownload: true, downloads: [], notes: [] }
+    const d: Deliverable = { id, projectId: project.id, revisionId: revision.id, revisionLabel: revision.label, title: `Rev ${revision.label} ${watermark === 'preview' ? 'concept preview' : 'drawing set'}`, files, watermark, createdAt: created, createdBy: actorId, state: 'generated', allowDownload: true, downloads: [], notes: [], geometry }
     useStudio.getState().addDeliverable(d, actorId, args.override)
     return d
   } catch (e) {

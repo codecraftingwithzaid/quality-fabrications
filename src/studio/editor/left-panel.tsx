@@ -8,14 +8,20 @@ import { Input, NativeSelect } from '@/components/ui/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, Tooltip } from '@/components/ui/menu'
 import { cn, uid } from '@/lib/utils'
 import { NumberInput, ParamRow } from '../components/fields'
+import { ParameterForm } from '../components/library-ui'
+import { useTemplateLibrary } from '../library'
+import { FAMILY_LIST } from '../model/families'
+import { newAssembly } from '../model/families/assembly'
+import { applyParameter, parameterValues } from '../templates'
+import { ProfileEditor, ProfileField } from '../components/profile-field'
 import { applyPresetToStructure, elementFromPreset, PRESET_GROUPS, PRESET_LABELS, PRESET_USE } from '../model/components'
 import { defaultStructure } from '../model/defaults'
 import { CATEGORY_LABELS } from '../model/generate'
-import { PROFILE_SHAPE_LABELS, profileLabel, profileKey } from '../model/profiles'
-import { PROFILE_SHAPES, type DesignModel, type Profile, type StructureParams, type V3, type WallSide } from '../model/types'
+import { profileLabel } from '../model/profiles'
+import type { DesignModel, StructureParams, V3, WallSide } from '../model/types'
 import { DRAW_TOOLS, useEditor, type DimMode, type NoteMode, type Tool } from '../store/editor-store'
 import { useStudio } from '../store/studio-store'
-import type { ComponentPreset, PresetCategory } from '../types'
+import type { ComponentPreset } from '../types'
 import { generateCached, useGenerated, useSelectionInfo } from './state'
 
 /* ---------------------------------------------------------------- Tools */
@@ -160,11 +166,15 @@ function StructurePanel() {
   const materials = useStudio((st) => st.materials)
   if (!s)
     return (
-      <div className="grid gap-3 p-4 text-[13px] text-muted-foreground">
-        <p>This design has no parametric structure. Free geometry, components and annotations still work.</p>
+      <div>
+        <TemplateParameters />
+        <AssemblyList />
+        <div className="grid gap-3 p-4 text-[13px] text-muted-foreground">
+        <p>This design has no parametric shed. Assemblies, free geometry, components and annotations still work.</p>
         <Button size="sm" disabled={readOnly} onClick={() => commit((m) => ({ ...m, structure: defaultStructure() }))}>
           <Plus /> Add a parametric shed
         </Button>
+        </div>
       </div>
     )
   const set = <K extends keyof StructureParams>(k: K, v: StructureParams[K]) => update((p) => ({ ...p, [k]: v }))
@@ -210,6 +220,7 @@ function StructurePanel() {
         {mm('Width (span)', s.width, (v) => set('width', v), 1000)}
         {mm('Eave height', s.eaveHeight, (v) => set('eaveHeight', v), 1000, 40000)}
         {num('Bays', s.bays, (v) => set('bays', v), 1, 200)}
+        {num('Spans', s.spans ?? 1, (v) => set('spans', v), 1, 8)}
       </Section>
       <Section title="Roof">
         <Segmented size="sm" ariaLabel="Roof type" value={s.roof.type} onValueChange={(v) => sub('roof', { type: v })} options={[{ value: 'gable', label: 'Gable' }, { value: 'mono', label: 'Mono' }, { value: 'curved', label: 'Curved' }, { value: 'flat', label: 'Flat' }]} className="w-full [&>*]:flex-1" />
@@ -276,6 +287,13 @@ function StructurePanel() {
         {s.foundations.enabled && mm('Pad depth', s.foundations.depth, (v) => sub('foundations', { depth: v }), 200, 4000)}
         <p className="text-[11.5px] leading-snug text-muted-foreground">Foundation sizes are placeholders for drawings only. They are not designed.</p>
       </Section>
+      <Section title="Crane runway" defaultOpen={!!s.crane?.enabled}>
+        {toggle('Crane runway girders', !!s.crane?.enabled, (v) => set('crane', { enabled: v, railLevel: s.crane?.railLevel ?? Math.round(s.eaveHeight * 0.7), girder: s.crane?.girder ?? { shape: 'I', d: 450, b: 200, t: 9, tf: 14 }, offset: s.crane?.offset ?? 750 }))}
+        {s.crane?.enabled && mm('Rail level', s.crane.railLevel, (v) => set('crane', { ...s.crane!, railLevel: v }), 1000, 40000)}
+        {s.crane?.enabled && mm('Girder offset', s.crane.offset, (v) => set('crane', { ...s.crane!, offset: v }), 100, 3000, 'From the column line towards the inside')}
+        {s.crane?.enabled && <ProfileField label="Runway girder" value={s.crane.girder} presets={presets} category="beam" onChange={(p) => set('crane', { ...s.crane!, girder: p })} disabled={readOnly} />}
+        <p className="text-[11.5px] leading-snug text-muted-foreground">Runway girders, brackets and rails are drawn as indicative members. The crane and crane loads are not modelled.</p>
+      </Section>
       <Section title="Materials" defaultOpen={false}>
         {matSelect('Primary steel', s.materials.steel, (v) => sub('materials', { steel: v }), (c) => c.includes('steel') || c === 'aluminium')}
         {matSelect('Secondary steel', s.materials.secondary, (v) => sub('materials', { secondary: v }), (c) => c.includes('steel') || c === 'aluminium')}
@@ -285,60 +303,55 @@ function StructurePanel() {
         {matSelect('Concrete', s.materials.concrete, (v) => sub('materials', { concrete: v }), (c) => c === 'concrete')}
         {matSelect('Steel finish', s.materials.finish, (v) => sub('materials', { finish: v || undefined }), (c) => c === 'coating', true)}
       </Section>
+      <TemplateParameters />
+      <AssemblyList />
     </div>
   )
 }
 
-export function ProfileField({ label, value, presets, category, onChange, disabled }: { label: string; value: Profile; presets: ComponentPreset[]; category: PresetCategory; onChange: (p: Profile) => void; disabled?: boolean }) {
-  const list = presets.filter((p) => p.profile && (p.category === category || (category === 'column' && p.category === 'beam') || (category === 'beam' && p.category === 'column')) && p.status === 'active')
-  const match = list.find((p) => profileKey(p.profile!) === profileKey(value))
-  const [custom, setCustom] = React.useState(!match)
-  React.useEffect(() => setCustom(!match), [match])
+/** Parameters of the template the design came from that drive its assemblies. */
+function TemplateParameters() {
+  const model = useEditor((st) => st.model)
+  const readOnly = useEditor((st) => !!st.readOnly)
+  const commit = useEditor((st) => st.commit)
+  const { byId } = useTemplateLibrary()
+  const t = model?.meta.templateId ? byId.get(model.meta.templateId) : undefined
+  const elements = model?.elements
+  const params = React.useMemo(() => (t && elements ? t.parameters.filter((p) => p.target.to === 'element' && elements.some((e) => e.id === (p.target as { element: string }).element)) : []), [t, elements])
+  if (!model || !t || !params.length) return null
+  const values = parameterValues({ parameters: params }, model)
   return (
-    <div className="grid gap-1.5">
-      <ParamRow label={label}>
-        <NativeSelect value={custom ? 'custom' : (match?.id ?? 'custom')} disabled={disabled} className="h-8 text-[12.5px]" onChange={(e) => (e.target.value === 'custom' ? setCustom(true) : onChange(list.find((p) => p.id === e.target.value)!.profile!))}>
-          {list.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name.replace(/^(Column|Rafter|Purlin|Girt|Beam|Truss chord|Truss web|Rod bracing|Angle bracing)\s*/i, '') || profileLabel(p.profile!)}
-            </option>
-          ))}
-          <option value="custom">Custom: {profileLabel(value)}</option>
-        </NativeSelect>
-      </ParamRow>
-      {custom && <ProfileEditor value={value} onChange={onChange} disabled={disabled} />}
-    </div>
+    <Section title="Template parameters">
+      <ParameterForm layout="panel" parameters={params} values={values} disabled={readOnly} lengthUnit={model.units.display} onChange={(k, v) => { const p = params.find((x) => x.key === k); if (p) commit((m) => applyParameter(m, p, v)) }} />
+      <p className="text-[11.5px] leading-snug text-muted-foreground">From the template “{t.name}”. Every parameter of an assembly is also in its Properties.</p>
+    </Section>
   )
 }
 
-export function ProfileEditor({ value, onChange, disabled }: { value: Profile; onChange: (p: Profile) => void; disabled?: boolean }) {
-  const f = (k: keyof Profile, label: string, min = 0.5) => (
-    <label className="grid gap-0.5 text-[11px] font-medium text-muted-foreground">
-      {label}
-      <NumberInput size="sm" value={(value[k] as number | undefined) ?? 0} min={min} max={3000} onCommit={(v) => onChange({ ...value, [k]: v })} disabled={disabled} />
-    </label>
-  )
+function AssemblyList() {
+  const elements = useEditor((st) => st.model?.elements)
+  const selection = useEditor((st) => st.selection)
+  const select = useEditor((st) => st.select)
+  const list = (elements ?? []).filter((e) => e.kind === 'assembly')
+  if (!list.length) return null
   return (
-    <div className="grid gap-2 rounded-md border border-border bg-muted/40 p-2">
-      <NativeSelect value={value.shape} onChange={(e) => onChange({ ...value, shape: e.target.value as Profile['shape'] })} disabled={disabled} className="h-8 text-[12.5px]" aria-label="Section shape">
-        {PROFILE_SHAPES.map((s) => (
-          <option key={s} value={s}>
-            {PROFILE_SHAPE_LABELS[s]}
-          </option>
+    <Section title={`Assemblies (${list.length})`}>
+      <ul className="grid gap-1">
+        {list.map((e) => (
+          <li key={e.id}>
+            <button type="button" onClick={() => select([e.id])} aria-pressed={selection.includes(e.id)} className={cn('flex w-full items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-[12.5px] font-semibold transition-colors', selection.includes(e.id) ? 'border-primary bg-primary-soft text-primary-soft-foreground' : 'border-border hover:bg-hover')}>
+              <span className="truncate">{e.name}</span>
+              <span className="shrink-0 text-[11px] font-medium text-muted-foreground">{e.kind === 'assembly' ? (FAMILY_LIST.find((f) => f.id === e.family)?.label ?? e.family) : ''}</span>
+            </button>
+          </li>
         ))}
-      </NativeSelect>
-      <div className="grid grid-cols-2 gap-1.5">
-        {f('d', value.shape === 'CHS' || value.shape === 'ROD' ? 'Diameter' : 'Depth')}
-        {value.shape !== 'CHS' && value.shape !== 'ROD' && f('b', 'Width')}
-        {value.shape !== 'ROD' && f('t', value.shape === 'RHS' || value.shape === 'CHS' ? 'Wall' : 'Thickness', 0.3)}
-        {(value.shape === 'I' || value.shape === 'C' || value.shape === 'Z') && f('tf', 'Flange t', 0.3)}
-        {value.shape === 'C' && f('lip', 'Lip', 0)}
-      </div>
-      <p className="text-[11px] leading-snug text-muted-foreground">Indicative section for drawings. Not a structural design.</p>
-    </div>
+      </ul>
+      <p className="text-[11.5px] leading-snug text-muted-foreground">Select an assembly to edit its parameters in Properties.</p>
+    </Section>
   )
 }
 
+export { ProfileEditor, ProfileField }
 /* -------------------------------------------------------------- Library */
 function LibraryPanel() {
   const presets = useStudio((s) => s.components)
@@ -406,7 +419,17 @@ function LibraryPanel() {
     if (useEditor.getState().view === '3d') useEditor.getState().setView('floor')
     toast.info(`Drawing members with ${profileLabel(p.profile)}`)
   }
+  const insertFamily = (familyId: string) => {
+    if (!guard()) return
+    const el = newAssembly(uid('el'), familyId, center())
+    if (!el) return
+    commit((m) => ({ ...m, elements: [...m.elements, el] }))
+    select([el.id])
+    toast.success(`${el.name} inserted`, { description: 'Set its parameters in Properties and move it into place.' })
+  }
   const needle = q.trim().toLowerCase()
+  const families = FAMILY_LIST.filter((f) => !needle || `${f.label} ${f.description}`.toLowerCase().includes(needle))
+  const familiesOpen = !!needle || openGroup === 'families'
   return (
     <div className="grid gap-2 p-2">
       <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search components…" className="h-8 text-[13px]" aria-label="Search components" />
@@ -418,6 +441,28 @@ function LibraryPanel() {
           <option value="right">Right wall</option>
         </NativeSelect>
       </ParamRow>
+      {families.length > 0 && (
+        <div className="rounded-md border border-border">
+          <button type="button" onClick={() => setOpenGroup(familiesOpen && !needle ? null : 'families')} aria-expanded={familiesOpen} className="flex w-full items-center justify-between px-2.5 py-2 text-left text-[12.5px] font-semibold">
+            Parametric assemblies <span className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground">{families.length}<ChevronRight className={cn('size-3.5 transition-transform', familiesOpen && 'rotate-90')} aria-hidden /></span>
+          </button>
+          {familiesOpen && (
+            <ul className="grid divide-y divide-border border-t border-border">
+              {families.map((f) => (
+                <li key={f.id} className="grid gap-1.5 px-2.5 py-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-[12.5px] font-semibold" title={f.label}>{f.label}</p>
+                    <p className="line-clamp-2 text-[11px] text-muted-foreground">{f.description}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Button size="xs" variant="outline" onClick={() => insertFamily(f.id)} disabled={!!readOnly} aria-label={`Insert ${f.label}`}>Insert assembly</Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       {PRESET_GROUPS.map((g) => {
         const items = presets.filter((p) => p.status === 'active' && g.categories.includes(p.category) && (!needle || `${p.name} ${p.description} ${PRESET_LABELS[p.category]}`.toLowerCase().includes(needle)))
         if (!items.length) return null
