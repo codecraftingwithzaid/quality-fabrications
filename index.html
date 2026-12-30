@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>Quality Fabrications — Structural &amp; Industrial Metal Fabrication, Indore</title>
+    <meta
+      name="description"
+      content="Quality Fabrications is a metal fabrication and industrial engineering company in Indore, Madhya Pradesh: structural steel, MS & SS fabrication, CNC cutting and bending, welding and site erection."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quality Fabrications" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Quality Fabrications — Engineering Strength. Crafting Possibilities." />
+    <meta property="og:description" content="Precision-driven structural and industrial fabrication from Indore, Madhya Pradesh." />
+    <meta property="og:image" content="/images/welder-frame-1600.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/images/welder-frame-1600.webp" type="image/webp" fetchpriority="high" />
+    <script>
+      // Apply the admin theme before first paint to avoid a light/dark flash.
+      ;(function () {
+        try {
+          if (location.pathname.indexOf('/admin') !== 0) return
+          var raw = localStorage.getItem('qf-ui')
+          var theme = (raw && JSON.parse(raw).state.theme) || 'system'
+          var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <noscript>Quality Fabrications — metal fabrication and industrial engineering, Indore, Madhya Pradesh. Please enable JavaScript to view this site.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

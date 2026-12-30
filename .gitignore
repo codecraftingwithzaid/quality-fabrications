@@ -1,0 +1,7 @@
+node_modules
+dist
+.shots
+.vite-dev.log
+.qa-full.log
+*.tsbuildinfo
+.DS_Store
